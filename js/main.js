@@ -42,6 +42,18 @@
         setMenuState(false);
       });
     });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+        setMenuState(false);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1060 && mobileMenu.classList.contains('active')) {
+        setMenuState(false);
+      }
+    });
   }
 
   /* --- Bonito-Inspired Editorial Scroll Reveal --- */
@@ -94,7 +106,8 @@
       if (currentIndex < 0) currentIndex = 0;
 
       var slideWidth = slides[0].getBoundingClientRect().width;
-      var gap = 20;
+      var styles = window.getComputedStyle(lookbookTrack);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 20;
       lookbookTrack.style.transform = 'translateX(-' + (currentIndex * (slideWidth + gap)) + 'px)';
 
       if (counterEl) {
@@ -121,6 +134,33 @@
     }
 
     window.addEventListener('resize', updateLookbook);
+
+    var lookbookViewport = lookbookTrack.parentElement;
+    if (lookbookViewport) {
+      var touchStartX = 0;
+      var touchStartY = 0;
+      lookbookViewport.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      lookbookViewport.addEventListener('touchend', function (e) {
+        if (!e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          var maxIndex = Math.max(0, slides.length - getVisibleCount());
+          if (dx < 0) {
+            currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+          } else {
+            currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+          }
+          updateLookbook();
+        }
+      }, { passive: true });
+    }
+
     updateLookbook();
   }
 
