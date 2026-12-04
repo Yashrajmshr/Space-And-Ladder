@@ -406,6 +406,7 @@
   function saveSession(user) {
     try {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
+      window.dispatchEvent(new Event('sl-session-change'));
     } catch (e) {}
   }
 
@@ -830,6 +831,7 @@
       });
     }
 
+    function safeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     function renderAuthState() {
       if (!authCard) return;
       var user = loadSession();
@@ -849,8 +851,8 @@
 
         authCard.innerHTML =
           '<div class="portal-welcome">' +
-            '<h3>Signed In: ' + user.name + '</h3>' +
-            '<p>Reference ID: ' + user.refId + ' | ' + plan.length + ' configured unit(s) linked to ' + user.contact + '.</p>' +
+            '<h3>Logged in: ' + safeHtml(user.name) + '</h3>' +
+            '<p>Reference ID: ' + safeHtml(user.refId) + ' | ' + plan.length + ' configured unit(s) linked to ' + safeHtml(user.contact) + '.</p>' +
           '</div>' +
           '<p style="font-size:0.9rem;margin-bottom:18px;">Your saved room plan is ready. Generate your estimated quotation PDF and share it with Space &amp; Ladder on WhatsApp.</p>' +
           '<div class="direct-contact-strip" style="margin-top:0;margin-bottom:20px;">' +
@@ -877,6 +879,7 @@
         if (logoutBtn) {
           logoutBtn.addEventListener('click', function () {
             localStorage.removeItem(USER_KEY);
+            window.dispatchEvent(new Event('sl-session-change'));
             renderAuthState();
           });
         }
@@ -917,8 +920,8 @@
           '</div>' +
           '<div class="form-group signup-location">' +
             '<label for="reg-city">City / Service Location <span aria-hidden="true">*</span></label>' +
-            '<select id="reg-city" name="city" required aria-describedby="reg-city-help" autocomplete="address-level2"><option value="" disabled selected>Select your city</option><option value="Delhi">Delhi</option><option value="Faridabad">Faridabad</option><option value="Noida">Noida</option><option value="Greater Noida">Greater Noida</option><option value="Gurugram">Gurugram</option><option value="Jaipur">Jaipur</option><option value="Dehradun">Dehradun</option></select>' +
-            '<p id="reg-city-help" class="form-note">Choose one of our seven service locations.</p>' +
+            '<select id="reg-city" name="city" required aria-describedby="reg-city-help" autocomplete="address-level2"><option value="" disabled selected>Select your city</option><option value="Delhi">Delhi</option><option value="Faridabad">Faridabad</option><option value="Noida">Noida</option><option value="Greater Noida">Greater Noida</option><option value="Ghaziabad">Ghaziabad</option><option value="Gurugram">Gurugram</option><option value="Jaipur">Jaipur</option><option value="Dehradun">Dehradun</option></select>' +
+            '<p id="reg-city-help" class="form-note">Choose one of our eight service locations.</p>' +
           '</div>' +
           '<div class="form-group">' +
             '<label for="reg-email">Email Address (Optional)</label>' +
@@ -1009,7 +1012,7 @@
             fb.textContent = 'Please enter a valid 10-digit mobile number.';
             return;
           }
-          if (["Delhi","Faridabad","Noida","Greater Noida","Gurugram","Jaipur","Dehradun"].indexOf(cityVal) === -1) {
+          if (["Delhi","Faridabad","Noida","Greater Noida","Ghaziabad","Gurugram","Jaipur","Dehradun"].indexOf(cityVal) === -1) {
             fb.className = 'form-feedback is-error';
             fb.textContent = 'Please select your city from our service locations.';
             document.getElementById('reg-city').focus();
