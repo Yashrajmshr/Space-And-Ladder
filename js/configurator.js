@@ -13,7 +13,9 @@
     { id: 'warm-ivory', name: 'Warm Ivory Matte', hex: '#EFECE6' },
     { id: 'natural-oak', name: 'Natural Fluted Oak', hex: '#C7A27A' },
     { id: 'walnut-veneer', name: 'Dark Walnut', hex: '#63432D' },
-    { id: 'charcoal-slate', name: 'Charcoal Slate', hex: '#343638' }
+    { id: 'charcoal-slate', name: 'Charcoal Slate', hex: '#343638' },
+    { id: 'stone-look', name: 'Stone-inspired tone', hex: '#d9d1c4' },
+    { id: 'glass-look', name: 'Smoked glass-inspired tone', hex: '#828780' }
   ];
 
   var CATEGORY_DATA = {
@@ -407,7 +409,7 @@
       size: cat.sizes[1] ? cat.sizes[1].id : cat.sizes[0].id,
       dimensions: {},
       tier: (params.get('tier') && cat.tiers[params.get('tier')]) ? params.get('tier') : 'premium',
-      finish: FINISHES[0].id,
+      finish: FINISHES.some(function(f){return f.id===params.get('finish');}) ? params.get('finish') : FINISHES[0].id,
       addons: []
     };
 
@@ -612,7 +614,7 @@
               '<section class="config-panel config-panel-enter">' +
                 '<div class="config-panel__head"><h2>Step 4: Select Colour Tone &amp; Add-Ons</h2><span class="config-panel__hint">Customizable on-site with samples</span></div>' +
                 '<div style="margin-bottom:18px;">' +
-                  '<span class="configurator__label">Primary Shutter Tone</span>' +
+                  '<span class="configurator__label">Primary Shutter Tone</span><p class="sl-caption">Preview tones are illustrative; material and finish availability depends on your approved tier and samples.</p>' +
                   '<div class="finish-grid">' + finishesHtml + '</div>' +
                 '</div>' +
                 '<div>' +
@@ -647,6 +649,9 @@
         '</div>';
 
       bindConfiguratorEvents();
+      if (window.SpaceLadderExperience) window.SpaceLadderExperience.mount(app, function(){
+        return {record:getSelectionRecord(),layout:state.layout,hex:(FINISHES.find(function(f){return f.id===state.finish;})||FINISHES[0]).hex,valid:state.size!==CUSTOM_SIZE.id||!!getCustomDimensions()};
+      },loadPlan);
     }
 
     function bindConfiguratorEvents() {
