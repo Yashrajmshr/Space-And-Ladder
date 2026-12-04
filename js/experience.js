@@ -29,6 +29,8 @@ if(!reduce.matches){
  if(intro)intro.classList.add('sl-soft-reveal');
  document.querySelectorAll('.gallery-expanded__image img,.sl-megamenu img').forEach(function(img){if(!img.complete)img.addEventListener('load',function(){if(!reduce.matches)img.classList.add('sl-image-loaded');},{once:true});});
 }
+var studioFooter=document.querySelector('.footer__bottom-links');if(studioFooter){var discovery=document.createElement('a');discovery.href='discovery.html';discovery.textContent='Design discovery';studioFooter.prepend(discovery);}
+document.querySelectorAll('.gallery-expanded__image img,.studio-image-wrap img,.layout-choice__img img').forEach(function(img){if(img.complete||reduce.matches)return;img.classList.add('sl-media-pending');function ready(){img.classList.remove('sl-media-pending');img.classList.add('sl-media-ready');}img.addEventListener('load',ready,{once:true});img.addEventListener('error',ready,{once:true});});
 var favKey='sl_favourites_v1';
  function favourites(){try{var list=JSON.parse(localStorage.getItem(favKey)||'[]');return Array.isArray(list)?list:[];}catch(e){return [];}}
  document.querySelectorAll('.gallery-expanded__image').forEach(function(a){
