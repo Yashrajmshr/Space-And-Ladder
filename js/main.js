@@ -175,12 +175,12 @@
       kitchen: {
         label: 'Modular Kitchen',
         layouts: [
-          { id: 'l-shaped', title: 'L-Shaped', desc: 'Corner-efficient two-wall layout' },
-          { id: 'u-shaped', title: 'U-Shaped', desc: 'Three-wall continuous counter' },
-          { id: 'straight', title: 'Straight', desc: 'Compact single-wall linear layout' },
-          { id: 'parallel', title: 'Parallel', desc: 'Two facing galley counters' },
-          { id: 'island', title: 'Island', desc: 'Perimeter plus centre prep island' },
-          { id: 'peninsular', title: 'Peninsular', desc: 'Connected G-shaped breakfast bar' }
+          { id: 'l-shaped', title: 'L-Shaped', desc: 'Kitchen counters along two walls' },
+          { id: 'u-shaped', title: 'U-Shaped', desc: 'Kitchen counters along three walls' },
+          { id: 'straight', title: 'Straight', desc: 'Compact kitchen along one wall' },
+          { id: 'parallel', title: 'Parallel', desc: 'Two kitchen counters facing each other' },
+          { id: 'island', title: 'Island', desc: 'Kitchen counters with a separate centre counter' },
+          { id: 'peninsular', title: 'Peninsular', desc: 'Attached breakfast counter' }
         ],
         tiers: {
           basic: {
@@ -210,8 +210,8 @@
         label: 'Custom Wardrobe',
         layouts: [
           { id: 'sliding', title: 'Sliding Door', desc: 'Track doors for tighter bedrooms' },
-          { id: 'hinged', title: 'Hinged Door', desc: 'Full-access swing shutters' },
-          { id: 'walk-in', title: 'Walk-In Closet', desc: 'Open modular racks and island' },
+          { id: 'hinged', title: 'Hinged Door', desc: 'Doors that open outwards' },
+          { id: 'walk-in', title: 'Walk-in Wardrobe', desc: 'Open shelves and storage' },
           { id: 'floor-to-ceiling', title: 'With Loft Unit', desc: 'Full-height bedroom storage' }
         ],
         tiers: {
@@ -239,7 +239,7 @@
         }
       },
       'tv-panel': {
-        label: 'TV Panel',
+        label: 'TV Unit',
         layouts: [
           { id: 'wall-mounted', title: 'Wall-Mounted Panel', desc: 'Fluted or marble-clad backdrop' },
           { id: 'console', title: 'Console Unit', desc: 'Low storage cabinet with open bays' },
@@ -271,7 +271,7 @@
         }
       },
       vanities: {
-        label: 'Bathroom Vanities',
+        label: 'Bathroom Cabinets',
         layouts: [
           { id: 'wall-hung', title: 'Wall-Hung', desc: 'Floating cabinet for easy floor cleaning' },
           { id: 'freestanding', title: 'Freestanding', desc: 'Floor-standing vanity with deep drawers' },
@@ -388,7 +388,7 @@
         if (serviceSelect) serviceSelect.value = state.product;
         if (tierSelect) tierSelect.value = state.tier;
         if (notesField) {
-          notesField.value = 'Interested in ' + prod.label + ' (' + layoutObj.title + '), ' + state.tier.toUpperCase() + ' tier.';
+          notesField.value = 'Interested in ' + prod.label + ' (' + layoutObj.title + '), ' + state.tier.toUpperCase() + ' package.';
         }
 
         var target = document.getElementById('consultation');
@@ -439,7 +439,7 @@
     if (payload.email) lines.push('Email: ' + payload.email);
     if (payload.city) lines.push('City: ' + payload.city);
     if (payload.category) lines.push('Category: ' + payload.category);
-    if (payload.tier) lines.push('Finish Tier: ' + payload.tier);
+    if (payload.tier) lines.push('Finish Package: ' + payload.tier);
     if (payload.notes) lines.push('Notes: ' + payload.notes);
     if (payload.configuredRooms) {
       lines.push('');
