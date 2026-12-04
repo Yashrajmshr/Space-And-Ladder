@@ -175,12 +175,14 @@
       kitchen: {
         label: 'Modular Kitchen',
         layouts: [
-          { id: 'l-shaped', title: 'L-Shaped', desc: 'Kitchen counters along two walls' },
-          { id: 'u-shaped', title: 'U-Shaped', desc: 'Kitchen counters along three walls' },
-          { id: 'straight', title: 'Straight', desc: 'Compact kitchen along one wall' },
-          { id: 'parallel', title: 'Parallel', desc: 'Two kitchen counters facing each other' },
-          { id: 'island', title: 'Island', desc: 'Kitchen counters with a separate centre counter' },
-          { id: 'peninsular', title: 'Peninsular', desc: 'Attached breakfast counter' }
+          { id: 'l-shaped', title: 'L Shaped Kitchen', desc: 'Counters along two walls, ideal for everyday cooking and efficient storage.' },
+          { id: 'u-shaped', title: 'U Shaped Kitchen', desc: 'Counters on three sides for extra worktop and storage space.' },
+          { id: 'peninsular', title: 'G Shaped Kitchen', desc: 'A U-shaped kitchen with an attached fourth counter for extra worktop or seating.' },
+          { id: 'straight', title: 'In-Line Kitchen', desc: 'A compact single-wall arrangement for flats and smaller homes.' },
+          { id: 'parallel', title: 'Parallel Kitchen', desc: 'Two facing counters that separate cooking, washing and preparation areas.' },
+          { id: 'island', title: 'Island Kitchen', desc: 'An open kitchen with a separate centre counter for preparation or seating.' },
+          { id: 'italian', title: 'Italian Kitchen', desc: 'Italian-inspired styling with clean lines, refined finishes and elegant details.' },
+          { id: 'german', title: 'German Kitchen', desc: 'German-inspired styling focused on practical storage, clean lines and precise organisation.' }
         ],
         tiers: {
           basic: {
