@@ -80,3 +80,21 @@
 @media(max-width:900px){.home-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.home-editorial .home-why{padding-block:clamp(46px,9vw,68px)}.home-editorial .home-why>.container{padding-inline:clamp(16px,4.6vw,28px)}.home-why .home-heading h2{font-size:clamp(2.15rem,8.1vw,3.2rem)}}
 @media(max-width:600px){.home-why-grid{grid-template-columns:minmax(0,1fr)}.home-why-item{padding:19px 0;gap:13px}.home-why-footer{align-items:stretch}.home-why-footer .btn{width:100%;min-height:48px;white-space:normal}}
+
+/* Animated trust highlights — independent of the hero film. */
+.home-why-trust{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin:0 0 clamp(30px,4vw,50px);background:#292620;color:#f7f2e9;border:1px solid #4b4339;overflow:hidden}
+.home-why-trust-item{position:relative;padding:clamp(22px,3.4vw,48px);min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.home-why-trust-item+.home-why-trust-item{border-left:1px solid #ffffff24}
+.home-why-trust-item .home-trust-kicker{font-size:.69rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#dfc5a6}
+.home-why-trust-value{display:block;font-family:var(--font-display);font-size:clamp(1.75rem,3.7vw,3.45rem);font-weight:500;letter-spacing:-.025em;line-height:1.1;color:#fff;overflow-wrap:break-word}
+.home-why-trust-item:first-child .home-why-trust-value{font-size:clamp(3.2rem,6.6vw,6.5rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-why-trust-item p{font-size:.84rem;line-height:1.6;color:#dfd9d0;margin:0}
+.home-why .home-why-item h3{transition:color .25s ease}
+.home-why .home-why-icon{transition:background-color .25s ease,color .25s ease,transform .25s ease}
+@media(hover:hover) and (pointer:fine){.home-why-item:hover .home-why-icon{background:var(--accent);color:var(--white);transform:translateY(-3px)}.home-why-item:hover h3{color:var(--accent)}}
+@keyframes homeWhyEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeWhyIcon{from{transform:scale(.82)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.home-why .why-entered{animation:homeWhyEnter .62s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--why-delay,0ms)}.home-why .why-entered .home-why-icon{animation:homeWhyIcon .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--why-delay,0ms)}}
+@media(max-width:900px){.home-why-trust-item{padding:24px 18px}.home-why-trust-value{font-size:clamp(1.45rem,3.4vw,2.6rem)}}
+@media(max-width:600px){.home-why-trust{grid-template-columns:repeat(2,minmax(0,1fr))}.home-why-trust-item:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff24;padding:26px 22px}.home-why-trust-item:nth-child(2){border-left:0}.home-why-trust-item{padding:20px 15px}.home-why-trust-item:first-child .home-why-trust-value{font-size:clamp(3.75rem,13vw,5rem)}.home-why-trust-item p{font-size:.79rem}.home-why-trust-item .home-trust-kicker{font-size:.63rem}}
+@media(prefers-reduced-motion:reduce){.home-why .home-why-icon,.home-why .home-why-item h3{transition:none}.home-why .why-entered,.home-why .why-entered .home-why-icon{animation:none!important}}
