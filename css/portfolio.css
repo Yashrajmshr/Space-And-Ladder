@@ -258,3 +258,13 @@
 #home.film-hero .hero__overlay{z-index:1;pointer-events:none}
 #home.film-hero .hero__inner{z-index:2}
 @media(prefers-reduced-motion:reduce){#home.film-hero .hero__film-slideshow{display:none}#home.film-hero .hero__film-slideshow .hero__film-slide{transition:none!important}}
+
+/* Film editorial grid: keep decoded video and poster inside their own track.
+   An intrinsic aspect-ratio on a stretched grid item can otherwise widen the
+   media box over the adjacent copy, particularly on large displays. */
+.project-film{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-width:0;max-width:100%;isolation:isolate;overflow:hidden}
+.project-film--reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.project-film>.project-film__visual{position:relative;display:block;width:100%;min-width:0;max-width:100%;min-height:clamp(330px,36vw,540px);aspect-ratio:auto;align-self:stretch;overflow:hidden;isolation:isolate;z-index:0}
+.project-film>.project-film__visual>img,.project-film>.project-film__visual>video{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:100%;max-height:100%;margin:0;object-fit:cover;object-position:center}
+.project-film>.project-film__copy{position:relative;z-index:1;min-width:0;max-width:100%;overflow-wrap:anywhere;background:#292620}
+@media(max-width:900px){.project-film,.project-film--reverse{grid-template-columns:minmax(0,1fr)}.project-film--reverse>.project-film__visual{order:0}.project-film>.project-film__visual{min-height:0;height:auto;aspect-ratio:16/10}.project-film>.project-film__copy{padding:clamp(24px,5vw,38px)}}
