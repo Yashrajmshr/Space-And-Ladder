@@ -24,7 +24,7 @@
       name: 'Modular Kitchen',
       short: 'Kitchen',
       page: 'kitchen.html',
-      heroDesc: 'Pick your kitchen layout, wall size, and Basic, Premium, or Luxury finish tier to assemble your kitchen specification.',
+      heroDesc: 'Pick your kitchen layout, wall size, and Basic, Premium, or Luxury finish package to create your kitchen plan.',
       layouts: [
         {
           id: 'l-shaped',
@@ -76,7 +76,7 @@
       ],
       tiers: {
         basic: {
-          title: 'Essential Kitchen',
+          title: 'Basic Kitchen',
           badge: 'Value',
           desc: 'HDF-HMR or prelaminated engineered board with matte laminate or membrane shutters.',
           core: 'HDF-HMR or prelaminated board',
@@ -86,7 +86,7 @@
           lead: '25 to 30 working days'
         },
         premium: {
-          title: 'Enhanced Kitchen',
+          title: 'Premium Kitchen',
           badge: 'Popular',
           desc: 'Calibrated BWR plywood core with soft-close tandem drawers and acrylic, membrane, or matte PU shutters.',
           core: 'Calibrated BWR plywood (BWP at sink)',
@@ -96,7 +96,7 @@
           lead: '30 to 35 working days'
         },
         luxury: {
-          title: 'Bespoke Kitchen',
+          title: 'Luxury Kitchen',
           badge: 'Flagship',
           desc: 'Marine BWP plywood paired with veneer, fluted glass, quartz/stone inlays, and European hardware.',
           core: 'Marine BWP plywood or imported core',
@@ -107,12 +107,12 @@
         }
       },
       addons: [
-        { id: 'tall-pantry', name: 'Tall Pull-Out Pantry Unit', desc: 'Floor-to-ceiling dry grocery larder' },
-        { id: 'corner-carousel', name: 'Corner Magic Carousel', desc: 'Swing-out racks for blind corners' },
-        { id: 'rolling-shutter', name: 'Appliance Rolling Shutter', desc: 'Tambour counter bay for toaster and mixer' },
-        { id: 'wicker-basket', name: 'Wicker Baskets & Thali Unit', desc: 'Breathable vegetable trays and deep plate rack' },
+        { id: 'tall-pantry', name: 'Tall pull-out grocery cabinet', desc: 'Full-height storage for dry groceries' },
+        { id: 'corner-carousel', name: 'Rotating corner storage rack', desc: 'Pull-out racks for hard-to-reach corners' },
+        { id: 'rolling-shutter', name: 'Appliance Rolling Shutter', desc: 'Roll-up cabinet for toaster and mixer' },
+        { id: 'wicker-basket', name: 'Vegetable baskets & thali rack', desc: 'Breathable vegetable trays and deep plate rack' },
         { id: 'built-in-oven', name: 'Hob, Chimney & Oven Housing', desc: 'Integrated cutout and tall appliance tower' },
-        { id: 'under-led', name: 'Under-Cabinet Task LEDs', desc: 'Warm recessed strip lighting' }
+        { id: 'under-led', name: 'LED lights below cabinets', desc: 'Warm recessed strip lighting' }
       ]
     },
 
@@ -139,7 +139,7 @@
         },
         {
           id: 'walk-in',
-          name: 'Walk-In Closet',
+          name: 'Walk-in Wardrobe',
           tag: 'Dressing Room',
           img: 'images/wardrobe-walkin.jpg',
           desc: 'Open shelving racks, double hanging bays, and integrated vertical lighting.'
@@ -159,7 +159,7 @@
       ],
       tiers: {
         basic: {
-          title: 'Essential Wardrobe',
+          title: 'Basic Wardrobe',
           badge: 'Value',
           desc: 'HDF-HMR or prelaminated engineered board with matte laminate or membrane doors and 2 drawers.',
           core: 'HDF-HMR or engineered board',
@@ -169,7 +169,7 @@
           lead: '20 to 25 working days'
         },
         premium: {
-          title: 'Enhanced Wardrobe',
+          title: 'Premium Wardrobe',
           badge: 'Popular',
           desc: 'BWR plywood strength with soft-close hinges, damped sliding channels, membrane or acrylic doors.',
           core: 'Calibrated BWR-grade plywood',
@@ -179,7 +179,7 @@
           lead: '25 to 30 working days'
         },
         luxury: {
-          title: 'Bespoke Wardrobe',
+          title: 'Luxury Wardrobe',
           badge: 'Flagship',
           desc: 'Tinted glass shutters, natural veneer, sensor-activated vertical LEDs, and European tracks.',
           core: 'Marine plywood or Italian panel system',
@@ -200,8 +200,8 @@
 
     'tv-panel': {
       id: 'tv-panel',
-      name: 'TV Panel',
-      short: 'TV Panel',
+      name: 'TV Unit',
+      short: 'TV Unit',
       page: 'tv-panel.html',
       heroDesc: 'Select a floating panel, console unit, or full entertainment wall, then configure wall width and finish grade.',
       layouts: [
@@ -241,7 +241,7 @@
       ],
       tiers: {
         basic: {
-          title: 'Essential Panel',
+          title: 'Basic TV Unit',
           badge: 'Value',
           desc: 'Prelaminated board backdrop with concealed rear wire chase and set-top console.',
           core: 'Prelaminated particle or MDF board',
@@ -251,7 +251,7 @@
           lead: '15 to 20 working days'
         },
         premium: {
-          title: 'Enhanced Panel',
+          title: 'Premium TV Unit',
           badge: 'Popular',
           desc: 'BWR plywood frame with charcoal fluted louvres, soft-close flaps, and backlit LED wash.',
           core: 'BWR-grade plywood frame and shutters',
@@ -261,7 +261,7 @@
           lead: '20 to 25 working days'
         },
         luxury: {
-          title: 'Bespoke Panel',
+          title: 'Luxury TV Unit',
           badge: 'Flagship',
           desc: 'Porcelain marble slab cladding, natural veneer, glass display vitrines, and dimmable LEDs.',
           core: 'Marine plywood with stone/brass inlays',
@@ -272,37 +272,37 @@
         }
       },
       addons: [
-        { id: 'backlit-led', name: 'Warm Indirect Backlight', desc: 'Concealed LED driver behind TV panel' },
-        { id: 'fluted-slats', name: 'Fluted Timber Louvres', desc: 'Vertical grooved accent framing' },
-        { id: 'router-vent', name: 'Ventilated Console Bay', desc: 'Perforated hatch for router and console' },
-        { id: 'glass-vitrine', name: 'Side Glass Display Tower', desc: 'Fluted glass cabinet with shelf spots' }
+        { id: 'backlit-led', name: 'Warm Indirect Backlight', desc: 'Concealed LED driver behind TV unit' },
+        { id: 'fluted-slats', name: 'Grooved wooden panels', desc: 'Vertical decorative wooden strips' },
+        { id: 'router-vent', name: 'Ventilated TV equipment cabinet', desc: 'Perforated hatch for router and console' },
+        { id: 'glass-vitrine', name: 'Side glass display cabinet', desc: 'Fluted glass cabinet with shelf spots' }
       ]
     },
 
     vanities: {
       id: 'vanities',
-      name: 'Bathroom Vanities',
-      short: 'Vanities',
+      name: 'Bathroom Cabinets',
+      short: 'Bathroom Cabinets',
       page: 'vanities.html',
       heroDesc: 'Configure wall-hung, freestanding, counter-top, or double-sink bathroom vanities built exclusively with water-resistant boards.',
       layouts: [
         {
           id: 'wall-hung',
-          name: 'Wall-Hung Vanity',
+          name: 'Wall-mounted bathroom cabinet',
           tag: 'Floating',
           img: 'images/vanity-card.jpg',
           desc: 'Mounted clear of the floor on heavy brackets so washrooms stay dry underneath.'
         },
         {
           id: 'freestanding',
-          name: 'Freestanding Vanity',
+          name: 'Floor-standing bathroom cabinet',
           tag: 'Floor Standing',
           img: 'images/vanity-freestanding.jpg',
           desc: 'Furniture-style vanity on tapered legs with deep drawers for heavier storage.'
         },
         {
           id: 'counter-top',
-          name: 'Counter-Top Vanity',
+          name: 'Countertop bathroom cabinet',
           tag: 'Vessel Basin',
           img: 'images/vanity-countertop.jpg',
           desc: 'Quartz counter surface supporting an above-counter basin and deep drawers.'
@@ -316,13 +316,13 @@
         }
       ],
       sizes: [
-        { id: 'powder', label: 'Powder Room (24 to 30 in)', desc: 'Single compact basin unit' },
+        { id: 'powder', label: 'Small bathroom (24 to 30 in)', desc: 'Single compact basin unit' },
         { id: 'single-bath', label: 'Standard Bath (36 to 42 in)', desc: 'Daily washroom with drawers' },
-        { id: 'master-double', label: 'Master Bath (48 to 60 in+)', desc: 'Wide or double-basin counter' }
+        { id: 'master-double', label: 'Large bathroom (48 to 60 in+)', desc: 'Wide or double-basin counter' }
       ],
       tiers: {
         basic: {
-          title: 'Essential Vanity',
+          title: 'Basic Bathroom Cabinet',
           badge: 'Value',
           desc: 'HDF-HMR / BWP moisture-resistant board with waterproof laminate or membrane shutters.',
           core: 'HDF-HMR or BWP moisture-resistant board',
@@ -332,7 +332,7 @@
           lead: '15 to 18 working days'
         },
         premium: {
-          title: 'Enhanced Vanity',
+          title: 'Premium Bathroom Cabinet',
           badge: 'Popular',
           desc: 'Marine BWP plywood core, quartz top, U-cut bottle trap drawer, and mirror cabinet.',
           core: 'Marine-grade BWP plywood or HDHMR',
@@ -342,7 +342,7 @@
           lead: '18 to 24 working days'
         },
         luxury: {
-          title: 'Bespoke Vanity',
+          title: 'Luxury Bathroom Cabinet',
           badge: 'Flagship',
           desc: 'Solid surface or PU-sealed fluted oak with anti-fog backlit mirror and European runners.',
           core: 'Solid surface or marine BWP plywood',
@@ -356,7 +356,7 @@
         { id: 'quartz-counter', name: 'Quartz Stone Countertop', desc: 'Stain-resistant engineered stone slab' },
         { id: 'mirror-cabinet', name: 'Recessed Mirror Cabinet', desc: 'Hidden shelf behind bathroom mirror' },
         { id: 'backlit-mirror', name: 'Anti-Fog Backlit Mirror', desc: 'LED perimeter mirror with touch switch' },
-        { id: 'u-cut-drawer', name: 'U-Cut Trap Organiser Drawer', desc: 'Contoured drawer around plumbing trap' }
+        { id: 'u-cut-drawer', name: 'Drawer with space for drain pipe', desc: 'Drawer shaped to fit around the basin pipe' }
       ]
     }
   };
@@ -584,7 +584,7 @@
           '<div class="config-header">' +
             '<div>' +
               '<span class="section-eyebrow">Interactive Interior Configurator</span>' +
-              '<h1>Configure Your ' + c.name + '</h1>' +
+              '<h1>Design your ' + c.name + '</h1>' +
               '<p>' + c.heroDesc + '</p>' +
             '</div>' +
             '<div>' +
@@ -602,20 +602,20 @@
               '</section>' +
 
               '<section class="config-panel">' +
-                '<div class="config-panel__head"><h2>Step 2: Select Room Size</h2><span class="config-panel__hint">Approximate wall or room footprint</span></div>' +
+                '<div class="config-panel__head"><h2>Step 2: Select Room Size</h2><span class="config-panel__hint">Approximate room or wall size</span></div>' +
                 '<div class="option-grid option-grid--3">' + sizesHtml + '</div>' +
                 (state.size === CUSTOM_SIZE.id ? '<div class="custom-size">' + renderDimensionFields() + '</div>' : '') +
               '</section>' +
 
               '<section class="config-panel config-panel-enter">' +
-                '<div class="config-panel__head"><h2>Step 3: Select Finish Tier</h2><span class="config-panel__hint">Choose a tier heading</span></div>' +
+                '<div class="config-panel__head"><h2>Step 3: Select Finish Package</h2><span class="config-panel__hint">Choose a package</span></div>' +
                 '<div class="tier-picker">' + tiersHtml + '</div>' +
               '</section>' +
 
               '<section class="config-panel config-panel-enter">' +
-                '<div class="config-panel__head"><h2>Step 4: Select Colour Tone &amp; Add-Ons</h2><span class="config-panel__hint">Customizable on-site with samples</span></div>' +
+                '<div class="config-panel__head"><h2>Step 4: Choose Colours &amp; Extra Fittings</h2><span class="config-panel__hint">Confirm the final colour with physical samples</span></div>' +
                 '<div style="margin-bottom:18px;">' +
-                  '<span class="configurator__label">Primary Shutter Tone</span><p class="sl-caption">Preview tones are illustrative; material and finish availability depends on your approved tier and samples.</p>' +
+                  '<span class="configurator__label">Cabinet door colour</span><p class="sl-caption">Preview tones are illustrative; material and finish availability depends on your approved tier and samples.</p>' +
                   '<div class="finish-grid">' + finishesHtml + '</div>' +
                 '</div>' +
                 '<div>' +
@@ -632,7 +632,7 @@
                 '<li><span class="spec-list__key">Layout Type</span><span class="spec-list__val">' + rec.layoutName + '</span></li>' +
                 '<li><span class="spec-list__key">' + (state.size === CUSTOM_SIZE.id ? 'Room Size' : 'Size Band') +
                 '</span><span class="spec-list__val" id="activeSizeLabel">' + rec.sizeLabel + '</span></li>' +
-                '<li><span class="spec-list__key">Finish Tier</span><span class="spec-list__val">' + rec.tierLabel + '</span></li>' +
+                '<li><span class="spec-list__key">Finish Package</span><span class="spec-list__val">' + rec.tierLabel + '</span></li>' +
                 '<li><span class="spec-list__key">Colour Tone</span><span class="spec-list__val">' + rec.finishName + '</span></li>' +
                 '<li><span class="spec-list__key">Add-Ons</span><span class="spec-list__val">' + (rec.addons.length ? rec.addons.join(', ') : 'None selected') + '</span></li>' +
               '</ul>' +
@@ -778,8 +778,8 @@
         planContainer.innerHTML =
           '<div class="plan-review-item">' +
             '<strong>No rooms configured yet</strong>' +
-            '<p style="margin-top:6px;">Start with Kitchen, Wardrobe, TV Panel, or Vanities in the interactive configurator to attach your layout and finish tier to your account.</p>' +
-            '<div style="margin-top:14px;"><a href="configurator.html" class="btn btn--primary btn--sm">Open Configurator</a></div>' +
+            '<p style="margin-top:6px;">Start with Kitchen, Wardrobe, TV Unit, or Bathroom Cabinets in the interactive configurator to attach your layout and finish package to your account.</p>' +
+            '<div style="margin-top:14px;"><a href="configurator.html" class="btn btn--primary btn--sm">Start Room Planner</a></div>' +
           '</div>';
         return;
       }
@@ -793,7 +793,7 @@
           '<p>Size: ' + p.sizeLabel + ' | Tone: ' + p.finishName + '</p>' +
           (p.addons && p.addons.length ? '<p>Add-ons: ' + p.addons.join(', ') + '</p>' : '') +
           '<div style="margin-top:8px;display:flex;gap:14px;">' +
-            '<a href="' + (CATEGORY_DATA[p.categoryId] ? CATEGORY_DATA[p.categoryId].page : 'configurator.html') + '" style="font-size:0.78rem;font-weight:700;color:var(--accent);">Edit Spec</a>' +
+            '<a href="' + (CATEGORY_DATA[p.categoryId] ? CATEGORY_DATA[p.categoryId].page : 'configurator.html') + '" style="font-size:0.78rem;font-weight:700;color:var(--accent);">Edit Design</a>' +
             '<button type="button" class="saved-item__remove" data-login-remove="' + i + '">Remove</button>' +
           '</div>' +
         '</div>';
@@ -843,7 +843,7 @@
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
             '<a href="' + waDirectUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--accent btn--sm">Send Plan on WhatsApp</a>' +
-            '<a href="configurator.html" class="btn btn--primary btn--sm">Modify Configuration</a>' +
+            '<a href="configurator.html" class="btn btn--primary btn--sm">Edit Room Designs</a>' +
             '<button type="button" class="btn btn--outline btn--sm" id="logoutClientBtn">Sign Out</button>' +
           '</div>';
 
