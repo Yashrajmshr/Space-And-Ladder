@@ -2,3 +2,9 @@
 Assets/.DS_Store
 *.log
 _tmp_*
+
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
