@@ -18,12 +18,12 @@
 .home-editorial .home-collections .spec-tag{background:transparent;color:#f1ddc3;border:0;padding:0;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em}
 .home-editorial .home-collections .service-card__link{margin:4px 0 0;color:white;font-size:.83rem;font-weight:600}
 .home-editorial .home-collections .service-card__link svg{width:16px}
-.home-editorial .home-feature-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,3vw,36px);align-items:start}
+.home-editorial .home-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);align-items:start}
 .home-editorial .home-feature-grid .portfolio-card{margin:0;min-width:0}
-.home-editorial .home-feature-grid .portfolio-card:first-child{grid-row:span 2}
+.home-editorial .home-feature-grid .portfolio-card:first-child{grid-column:1/-1}
 .home-editorial .home-feature-grid .portfolio-card>a{display:block;overflow:hidden;background:var(--ivory-deep)}
 .home-editorial .home-feature-grid .portfolio-card img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s ease}
-.home-editorial .home-feature-grid .portfolio-card:first-child img{aspect-ratio:4/5}
+.home-editorial .home-feature-grid .portfolio-card:first-child img{aspect-ratio:2/1}
 .home-editorial .home-feature-grid .portfolio-card figcaption{display:block;padding-top:14px}
 .home-editorial .home-feature-grid .portfolio-card h3{font:600 clamp(1.5rem,2.5vw,2.1rem)/1.15 var(--font-display);margin-bottom:5px}
 .home-editorial .home-feature-grid .portfolio-card figcaption span{font-size:.76rem;letter-spacing:.02em;color:var(--text-light)}
