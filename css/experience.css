@@ -143,3 +143,13 @@ html:not([data-sl-theme=dark]) :is(.client-approach,.about-principles,.sl-editor
 @media(prefers-reduced-motion:reduce){.sl-soft-reveal{animation:none}.sl-hero-controls{display:none!important}#home.film-hero .hero__film-slideshow .hero__film-slide,.gallery-expanded .portfolio-card img,.sl-megamenu img,.layout-choice img,.btn,.nav__link::after,.finish-btn,.option-btn,.tier-choice,.addon-item{transition:none!important}}
 
 .sl-image-loaded{animation:sl-image-in .45s ease-out both}@keyframes sl-image-in{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.sl-image-loaded{animation:none}}
+
+/* Studio access and compact favourite actions */
+.sl-studio-nav{white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--ink)}
+body.sl-home .nav:not(.nav--scrolled):not(.sl-menu-open):not(:focus-within) .sl-studio-nav{color:white}
+.sl-favourite{display:inline-flex;margin-top:8px;padding:8px 0;min-height:44px;align-items:center;font-size:.76rem;font-weight:600;color:var(--accent);border-bottom:1px solid transparent}
+.sl-favourite[aria-pressed=true]{color:var(--ink);border-color:var(--sl-champagne)}
+.sl-favourite:focus-visible,.sl-studio-nav:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sl-detail-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding-block:18px;border-bottom:1px solid var(--border)}.sl-detail-controls label{display:block;font-size:.77rem;color:var(--ink)}.sl-detail-controls select{display:block;width:100%;border:1px solid var(--border);padding:9px;background:var(--white);color:var(--ink);margin-top:6px}.sl-detail-controls output{display:block;font-size:.73rem;color:var(--text-light)}
+@media(min-width:1191px) and (max-width:1450px){.sl-studio-nav{display:none}.sl-nav-trigger{display:none!important}}
+@media(max-width:768px){.sl-studio-nav{display:none}.sl-detail-controls{grid-template-columns:1fr}}
