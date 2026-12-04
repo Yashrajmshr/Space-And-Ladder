@@ -163,3 +163,12 @@ body.sl-home .nav:not(.nav--scrolled):not(.sl-menu-open):not(:focus-within) .sl-
 .sl-media-ready{opacity:1}
 .sl-discovery-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.nav__logo-img{animation:none}.sl-media-pending,.sl-media-ready{transition:none}}
+
+/* Icon-only color theme toggle: consistent with the minimal navigation. */
+.sl-theme.sl-theme-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.sl-theme-icon svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.sl-theme.sl-theme-icon:hover{background:rgba(133,99,73,.09)}
+html[data-sl-theme=dark] .sl-theme.sl-theme-icon:hover,body.sl-home .nav:not(.nav--scrolled):not(.sl-menu-open):not(:focus-within) .sl-theme.sl-theme-icon:hover{background:rgba(255,255,255,.12)}
+.sl-theme.sl-theme-icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:768px){.sl-theme.sl-theme-icon{flex-basis:40px;width:40px;height:44px}.sl-theme-icon svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.sl-theme.sl-theme-icon{transition:none}}
