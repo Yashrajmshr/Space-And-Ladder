@@ -511,7 +511,6 @@
       record.finishName = 'To be finalised';
       record.addons = [];
       var estimate=getEstimate(); if(estimate) record.estimate=estimate;
-      try { if(state.category==='vanities' && app.dataset.previewDetails) record.previewDetails=JSON.parse(app.dataset.previewDetails); } catch(e) {}
       return record;
     }
 
@@ -667,7 +666,7 @@
       bindConfiguratorEvents();
       if (window.SpaceLadderExperience) window.SpaceLadderExperience.mount(app, function(){
         return {record:getSelectionRecord(),layout:state.layout,size:state.size,hex:(FINISHES.find(function(f){return f.id===state.finish;})||FINISHES[0]).hex,valid:state.size!==CUSTOM_SIZE.id||!!getCustomDimensions()};
-      },loadPlan,{hidePreview:['kitchen','wardrobe','tv-panel'].indexOf(state.category)!==-1});
+      },loadPlan,{hidePreview:true});
     }
 
     function bindConfiguratorEvents() {
