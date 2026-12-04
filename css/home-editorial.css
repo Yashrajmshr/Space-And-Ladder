@@ -121,3 +121,6 @@
 .home-why-trust .home-why-trust-count{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff24;align-items:center;text-align:center;padding:clamp(24px,3.5vw,42px)}
 .home-why-trust-count .home-why-trust-value{font-size:clamp(3.2rem,6.6vw,5.5rem)}
 @media(max-width:600px){.home-why-trust .home-why-trust-count{padding:26px 22px}.home-why-trust-count .home-why-trust-value{font-size:clamp(3.75rem,13vw,5rem)}}
+
+/* Trust highlights follow the complete Why Us benefit grid. */
+.home-why .home-why-grid + .home-why-trust{margin:clamp(24px,4vw,52px) 0 0}
