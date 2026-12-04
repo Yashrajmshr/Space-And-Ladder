@@ -169,3 +169,9 @@
 .gallery-viewer__bar button:focus-visible{outline:2px solid white}
 @media(max-width:1000px){.gallery-expanded{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gallery-expanded{grid-template-columns:1fr;gap:24px}.gallery-expanded .portfolio-card:nth-child(7n+1){grid-column:auto}.gallery-expanded .portfolio-card:nth-child(7n+1) img{aspect-ratio:5/4}}
+
+/* Shadow-free, seamless homepage glass: no separate dark text blocks. */
+#home .hero__glass,#home .hero__glass *{text-shadow:none!important;box-shadow:none!important;filter:none!important}
+#home .hero__glass-chip,#home .hero__glass-line,#home .hero__glass-description>span{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;padding-left:0;padding-right:0}
+#home .hero__glass{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home .hero__overlay{background:linear-gradient(90deg,rgba(20,19,17,.38),rgba(20,19,17,.04) 78%)}
