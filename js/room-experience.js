@@ -33,7 +33,7 @@ window.SpaceLadderExperience={mount:function(app,read,saved){
   var data=read(),p=data.record,custom=p.customDimensions,presetRatios={compact:1.33,standard:1.25,spacious:1.2,'2-door':.9,'3-door':1.25,'4-door':1.7,'compact-tv':.95,'living-tv':1.35,'feature-tv':1.7,powder:.7,'single-bath':1,'master-double':1.5},ratio=custom?Math.max(.65,Math.min(1.7,custom.lengthInches/custom.widthInches)):(presetRatios[data.size]||1.25),W=5*ratio,D=5,boxes=[],finish=data.hex||'#c7a27a';
   function box(x,y,z,w,d,h,color,angle){boxes.push({x:x,y:y,z:z,w:w,d:d,h:h,c:color,angle:angle||0});}
   var depth=.8*Number(detail.depth)/24,ht=1.05*Number(detail.height)/36,mod=Math.max(.45,Number(detail.moduleWidth)/24*1.12),handleColor=detail.handle==='black'?'#302d29':'#b49a72';
- function fronts(x,y,z,w,d,h){var count=Math.max(1,Math.round(w/mod)),unit=w/count;for(var i=0;i<count;i++){var xx=x+i*unit+.025,yy=y+d;var angle=detail.door==='open'?-Math.PI/3:0;box(xx,yy,z+.04,unit-.05,.055,h-.08,finish,angle);if(detail.handle!=='none'&&detail.door==='closed')box(xx+unit*.25,yy+.055,z+h*.7,unit*.46,.045,.04,handleColor);}}
+ function fronts(x,y,z,w,d,h){var count=Math.max(1,Math.round(w/mod)),unit=w/count;for(var i=0;i<count;i++){var xx=x+i*unit+.025,yy=y+d;var angle=detail.door==='open'?Math.PI/3:0;box(xx,yy,z+.04,unit-.05,.055,h-.08,finish,angle);if(detail.handle!=='none'&&detail.door==='closed')box(xx+unit*.25,yy+.055,z+h*.7,unit*.46,.045,.04,handleColor);}}
  function cabinets(x,y,w,d,h){box(x,y,0,w,d,h,finish);box(x,y,h,w,d,.12,'#e8e0d3');fronts(x,y,0,w,d,h);}
  
   box(0,0,-.12,W,D,.12,'#d7c8b4');
