@@ -16,29 +16,29 @@
 <link rel="stylesheet" href="css/mobile.css?v=mobile-ui-1">
 <style id="why-us-motion">
 @media (prefers-reduced-motion: no-preference) {
-  #why-us .home-heading.why-entered .section-eyebrow,
-  #why-us .home-heading.why-entered h2,
-  #why-us .home-heading.why-entered p {
-    animation: whyTitleReveal .8s cubic-bezier(.2,.7,.2,1) both;
+  #why-us .why-motion-ready {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .85s ease, transform .85s cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--why-motion-delay, 0ms);
+    animation: none !important;
   }
-  #why-us .home-heading.why-entered h2 { animation-delay: 90ms; }
-  #why-us .home-heading.why-entered p { animation-delay: 180ms; }
-  #why-us .home-why-item.why-entered,
-  #why-us .home-why-trust-item.why-entered {
-    animation: whyTitleReveal .85s cubic-bezier(.2,.7,.2,1) both;
-    animation-delay: var(--why-delay,0ms);
+  #why-us .why-motion-ready.why-motion-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
-  #why-us .home-why-item.why-entered .home-why-icon {
-    animation: whyIconReveal .85s cubic-bezier(.2,.7,.2,1) backwards;
-    animation-delay: var(--why-delay,0ms);
+  #why-us .why-motion-ready .home-why-icon {
+    animation: none !important;
   }
-  @keyframes whyTitleReveal {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
+  #why-us .why-motion-ready .home-why-icon svg {
+    opacity: 0;
+    transform: scale(.6) rotate(-12deg);
+    transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .6s ease;
+    transition-delay: var(--why-motion-delay, 0ms);
   }
-  @keyframes whyIconReveal {
-    from { opacity: 0; transform: translateY(8px) scale(.75); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  #why-us .why-motion-visible .home-why-icon svg {
+    opacity: 1;
+    transform: scale(1) rotate(0);
   }
 }
 </style>
@@ -571,17 +571,29 @@
   <script src="js/main.js?v=client-name-1"></script>
   <script src="js/portfolio.js?v=quiet-luxury-2"></script>
 <script src="js/experience.js?v=dark-logo-1"></script><script src="js/home-editorial.js?v=process-3"></script>
-<script>
+<script id="why-us-motion-script">
 (function () {
-  var heading = document.querySelector('#why-us .home-heading');
-  if (!heading || !('IntersectionObserver' in window) ||
+  'use strict';
+  var section = document.getElementById('why-us');
+  if (!section || !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var nodes = section.querySelectorAll('.home-heading .section-eyebrow, .home-heading h2, .home-heading p, .home-why-trust-item, .home-why-item');
   var observer = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    heading.classList.add('why-entered');
-    observer.disconnect();
-  }, {threshold: .12});
-  observer.observe(heading);
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          entry.target.classList.add('why-motion-visible');
+        });
+      });
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
+  nodes.forEach(function (node, i) {
+    node.style.setProperty('--why-motion-delay', ((i % 3) * 120) + 'ms');
+    node.classList.add('why-motion-ready');
+    observer.observe(node);
+  });
 })();
 </script>
 </body>
