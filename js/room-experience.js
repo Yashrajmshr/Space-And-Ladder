@@ -17,10 +17,10 @@ function printPlan(records){
  add(d.body,'p','Consultation: +91 95993 44577 · Spaceandladder@gmail.com');var b=add(d.body,'button','Print / Save as PDF');b.onclick=function(){w.print();};w.focus();
 }
 window.SpaceLadderExperience={mount:function(app,read,saved){
- var panel=app.querySelector('.config-sidebar');if(!panel)return;var old=panel.querySelector('.sl-room-preview');if(old)old.remove();
+ var panel=app.querySelector('.config-workspace > div');if(!panel)return;var old=app.querySelector('.sl-room-preview');if(old)old.remove();
  var host=document.createElement('section');host.className='sl-room-preview';host.innerHTML='<h3>Visualize your room</h3><p class="sl-caption">Illustrative 3D concept and plan, not a measured drawing or photorealistic render.</p><div class="sl-preview-tabs"></div><svg role="img" aria-label="Interactive room concept" viewBox="0 0 420 300"></svg><label>Rotate perspective <input type="range" min="-180" max="180" value="30" aria-label="Rotate room perspective"></label><p class="sl-caption sl-preview-meta"></p><div class="sl-action-row"></div><div class="sl-compare"></div><p class="sl-caption" role="status"></p>';
- panel.insertBefore(host,panel.querySelector('.config-sidebar__actions'));
- var svg=host.querySelector('svg'),tabs=host.querySelector('.sl-preview-tabs'),range=host.querySelector('input'),meta=host.querySelector('.sl-preview-meta'),status=host.querySelector('[role=status]'),mode='3d';
+ panel.insertBefore(host,panel.firstChild);
+ var svg=host.querySelector('svg'),tabs=host.querySelector('.sl-preview-tabs'),range=host.querySelector('input'),meta=host.querySelector('.sl-preview-meta'),status=host.querySelector('[role=status]'),mode=app.dataset.previewMode==='plan'?'plan':'3d';range.value=app.dataset.previewAngle||'30';
  function draw(){
   var data=read(),p=data.record,custom=p.customDimensions,presetRatios={compact:1.33,standard:1.25,spacious:1.2,'2-door':.9,'3-door':1.25,'4-door':1.7,'compact-tv':.95,'living-tv':1.35,'feature-tv':1.7,powder:.7,'single-bath':1,'master-double':1.5},ratio=custom?Math.max(.65,Math.min(1.7,custom.lengthInches/custom.widthInches)):(presetRatios[data.size]||1.25),W=5*ratio,D=5,boxes=[],finish=data.hex||'#c7a27a';
   function box(x,y,z,w,d,h,color){boxes.push({x:x,y:y,z:z,w:w,d:d,h:h,c:color});}
@@ -56,8 +56,8 @@ window.SpaceLadderExperience={mount:function(app,read,saved){
   meta.textContent=p.layoutName+' · '+p.sizeLabel+' · '+p.finishName;range.disabled=mode==='plan';
  }
  var three=button('3D view',function(){mode='3d';select();}),plan=button('Floor plan',function(){mode='plan';select();});tabs.append(three,plan);
- function select(){three.setAttribute('aria-pressed',String(mode==='3d'));plan.setAttribute('aria-pressed',String(mode==='plan'));draw();}
- range.addEventListener('input',draw);app.querySelectorAll('[data-dimension]').forEach(function(el){el.addEventListener('input',draw);});select();
+ function select(){app.dataset.previewMode=mode;three.setAttribute('aria-pressed',String(mode==='3d'));plan.setAttribute('aria-pressed',String(mode==='plan'));draw();}
+ range.addEventListener('input',function(){app.dataset.previewAngle=range.value;draw();});app.querySelectorAll('[data-dimension]').forEach(function(el){el.addEventListener('input',draw);});select();
  var row=host.querySelector('.sl-action-row'),table=host.querySelector('.sl-compare');
  function renderCompare(){table.replaceChildren();var items=safeRead();if(!items.length)return;var t=document.createElement('table'),head=t.createTHead().insertRow(),cols=['Design'].concat(items.map(function(_,i){return 'Option '+(i+1);}));cols.forEach(function(x){var th=document.createElement('th');th.textContent=x;head.append(th);});var body=t.createTBody();[['Layout','layoutName'],['Size','sizeLabel'],['Tier','tierLabel'],['Finish','finishName'],['Add-ons','addons']].forEach(function(f){var tr=body.insertRow();tr.insertCell().textContent=f[0];items.forEach(function(p){tr.insertCell().textContent=Array.isArray(p[f[1]])?p[f[1]].join(', ')||'None':p[f[1]]||'—';});});table.append(t,button('Clear comparisons',function(){save([]);renderCompare();}));}
  row.append(button('Save comparison',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}var items=safeRead();if(items.length>=3)items.shift();items.push(data.record);status.textContent=save(items)?'Design added to comparison. Up to three options are stored on this device.':'Unable to store design on this device.';renderCompare();}),button('Print / Save PDF',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}printPlan([data.record]);}),button('Export saved rooms',function(){var items=saved();if(!items.length){status.textContent='Save at least one room to export the complete plan.';return;}printPlan(items);}));
