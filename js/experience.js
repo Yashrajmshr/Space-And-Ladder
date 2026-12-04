@@ -10,7 +10,7 @@ if(nav&&links){
  categories.forEach(function(c){var a=document.createElement('a'),img=document.createElement('img');a.href=c[1];img.src='images/'+c[2];img.alt='';img.loading='lazy';a.append(img,document.createTextNode(c[0]+' →'));menu.append(a);});
  links.append(trigger);nav.append(menu);
  function open(value){menu.hidden=!value;trigger.setAttribute('aria-expanded',String(value));nav.classList.toggle('sl-menu-open',value);}
- trigger.addEventListener('click',function(){open(menu.hidden);});document.addEventListener('click',function(e){if(!nav.contains(e.target))open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});window.addEventListener('resize',function(){if(innerWidth<=1190)open(false);});
+ trigger.addEventListener('click',function(){open(menu.hidden);});document.addEventListener('click',function(e){if(!nav.contains(e.target))open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});window.addEventListener('resize',function(){if(innerWidth<=1390)open(false);});
 }
 if(actions){
  var theme=document.createElement('button');theme.className='sl-theme';theme.type='button';theme.setAttribute('aria-label','Switch color theme');actions.prepend(theme);
@@ -18,9 +18,15 @@ if(actions){
  var dark=false;try{dark=localStorage.getItem('sl_theme')==='dark';}catch(e){}setTheme(dark);theme.addEventListener('click',function(){setTheme(document.documentElement.dataset.slTheme!=='dark');});
 }
 if(document.querySelector('.footer')){
- var wa=document.createElement('a');wa.className='sl-whatsapp';wa.href='https://wa.me/919599344577?text='+encodeURIComponent('Hello Space & Ladder, I would like to discuss an interior project.');wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='WhatsApp consultation ↗';document.body.append(wa);
+ var wa=document.createElement('a');wa.className='sl-whatsapp';wa.href='https://wa.me/919599344577?text='+encodeURIComponent('Hello Space & Ladder, I would like to discuss an interior project.');wa.target='_blank';wa.rel='noopener noreferrer';wa.setAttribute('aria-label','Open WhatsApp consultation');wa.title='WhatsApp consultation';wa.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.3-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 7.5c-.5-.4-1.2-.1-1.5.5-1 2.2 2.8 6.4 5.1 7.1 1.1.3 2.2-.2 2.7-1.3.2-.4-.1-.7-.5-.9l-1.5-.7c-.4-.2-.7-.1-.9.2l-.6.7c-1.5-.7-2.5-1.7-3.1-3l.7-.7c.3-.3.2-.5.1-.8Z"/></svg>';document.body.append(wa);
 }
 document.querySelectorAll('.sl-before').forEach(function(el){var range=el.querySelector('input'),rect=el.querySelector('.sl-after-clip');if(!range||!rect)return;function change(){rect.setAttribute('width',String(Number(range.value)*6));}range.addEventListener('input',change);change();});
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(!reduce.matches){
+ var intro=document.querySelector('.portfolio-page-intro .container,.config-header,.collection-hero__text');
+ if(intro)intro.classList.add('sl-soft-reveal');
+ document.querySelectorAll('.gallery-expanded__image img,.sl-megamenu img').forEach(function(img){if(!img.complete)img.addEventListener('load',function(){if(!reduce.matches)img.classList.add('sl-image-loaded');},{once:true});});
+}
 var films=document.querySelectorAll('.project-film');
 if(films.length&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){
  var dialog=document.createElement('dialog');dialog.className='sl-film-dialog';dialog.setAttribute('aria-label','Design film');var movie=document.createElement('video');movie.controls=true;movie.playsInline=true;movie.muted=true;var close=document.createElement('button');close.type='button';close.textContent='Close film';var fallback=document.createElement('p');fallback.style.color='white';dialog.append(movie,fallback,close);document.body.append(dialog);var origin=null;
