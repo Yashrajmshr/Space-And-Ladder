@@ -24,6 +24,7 @@
     function setMenuState(open) {
       mobileMenu.classList.toggle('active', open);
       menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       var spans = menuBtn.querySelectorAll('span');
       if (spans.length === 3) {
         spans[0].style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : '';
@@ -50,7 +51,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1060 && mobileMenu.classList.contains('active')) {
+      if (window.innerWidth > 1190 && mobileMenu.classList.contains('active')) {
         setMenuState(false);
       }
     });
