@@ -914,10 +914,11 @@
               '<label for="reg-phone">Mobile Number</label>' +
               '<input type="tel" id="reg-phone" name="phone" placeholder="10-digit number" required>' +
             '</div>' +
-            '<div class="form-group">' +
-              '<label for="reg-city">City / Service Location</label>' +
-              '<select id="reg-city" name="city" required><option value="" disabled selected>Select your city</option><option value="Delhi">Delhi</option><option value="Faridabad">Faridabad</option><option value="Noida">Noida</option><option value="Greater Noida">Greater Noida</option><option value="Gurugram">Gurugram</option><option value="Jaipur">Jaipur</option><option value="Dehradun">Dehradun</option></select>' +
-            '</div>' +
+          '</div>' +
+          '<div class="form-group signup-location">' +
+            '<label for="reg-city">City / Service Location <span aria-hidden="true">*</span></label>' +
+            '<select id="reg-city" name="city" required aria-describedby="reg-city-help" autocomplete="address-level2"><option value="" disabled selected>Select your city</option><option value="Delhi">Delhi</option><option value="Faridabad">Faridabad</option><option value="Noida">Noida</option><option value="Greater Noida">Greater Noida</option><option value="Gurugram">Gurugram</option><option value="Jaipur">Jaipur</option><option value="Dehradun">Dehradun</option></select>' +
+            '<p id="reg-city-help" class="form-note">Choose one of our seven service locations.</p>' +
           '</div>' +
           '<div class="form-group">' +
             '<label for="reg-email">Email Address (Optional)</label>' +
@@ -941,6 +942,11 @@
           document.getElementById('registerForm').classList.toggle('is-active', target === 'register');
         });
       });
+
+      if(new URLSearchParams(window.location.search).get('signup')==='1'){
+        var registerTab=authCard.querySelector('[data-auth-tab="register"]');
+        if(registerTab)registerTab.click();
+      }
 
       var signInForm = document.getElementById('signInForm');
       if (signInForm) {
