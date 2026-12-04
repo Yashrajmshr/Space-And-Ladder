@@ -15,8 +15,8 @@ if(nav&&links){
 if(actions){
  var studio=document.createElement('a');studio.href='studio.html';studio.className='sl-studio-nav';studio.textContent='Design studio';studio.setAttribute('aria-label','Open design studio');actions.prepend(studio);
  var mobile=document.querySelector('.mobile-menu');if(mobile){var ml=document.createElement('a');ml.href='studio.html';ml.textContent='Design studio';mobile.insertBefore(ml,mobile.querySelector('.mobile-menu__contact'));}
- var theme=document.createElement('button');theme.className='sl-theme';theme.type='button';theme.setAttribute('aria-label','Switch color theme');actions.prepend(theme);
- function setTheme(dark){document.documentElement.dataset.slTheme=dark?'dark':'light';theme.textContent=dark?'Light':'Dark';theme.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('sl_theme',dark?'dark':'light');}catch(e){}}
+ var theme=document.createElement('button');theme.className='sl-theme sl-theme-icon';theme.type='button';theme.setAttribute('aria-label','Switch color theme');actions.prepend(theme);
+ function setTheme(dark){document.documentElement.dataset.slTheme=dark?'dark':'light';theme.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>';theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');theme.title=dark?'Switch to light mode':'Switch to dark mode';theme.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('sl_theme',dark?'dark':'light');}catch(e){}}
  var dark=false;try{dark=localStorage.getItem('sl_theme')==='dark';}catch(e){}setTheme(dark);theme.addEventListener('click',function(){setTheme(document.documentElement.dataset.slTheme!=='dark');});
 }
 if(document.querySelector('.footer')){
