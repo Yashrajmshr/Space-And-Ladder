@@ -65,3 +65,23 @@
 .collection-film .collection-motion.is-paused video{animation-play-state:paused}
 @media(max-width:650px){.collection-film h2{max-width:85%}.collection-film .collection-motion__caption{bottom:66px}.collection-film>.container>.portfolio-note{bottom:38px;max-width:60%}.collection-film .collection-motion__toggle{bottom:23px}}
 @media(prefers-reduced-motion:reduce){.collection-film .collection-motion video,.collection-film .collection-motion__poster{animation:none!important;transition:none!important}.collection-film .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Scroll choreography — progressive enhancement, no scroll hijacking. */
+.story-track{position:relative;background:#211f1b}
+.story-track>.story-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+html.has-story-motion .story-track{height:170vh;height:170svh}
+html.has-story-motion .story-track>.story-sticky{position:sticky;top:0}
+html.has-story-motion .story-track .collection-motion{opacity:1;transform:none;transition:none}
+html.has-story-motion .story-track .collection-motion video,html.has-story-motion .story-track .collection-motion__poster{animation:none;transform:scale(var(--story-scale,1));transition:opacity .7s ease}
+html.has-story-motion .story-track .collection-motion__poster{transform:scale(var(--story-scale,1))}
+html.has-story-motion .story-track .collection-film-heading{opacity:var(--story-title-opacity,1);transform:translate3d(0,var(--story-title-y,0px),0);transition:none}
+.collection-film>.container>.collection-film-heading{position:absolute;z-index:3;top:clamp(28px,8vh,90px);left:clamp(22px,7vw,112px);right:24px;pointer-events:none}
+html.has-story-motion .film-hero video,html.has-story-motion .film-hero .hero__bg{transform:scale(var(--hero-scale,1));animation:none}
+html.has-story-motion .film-hero .hero__content{animation:none;opacity:var(--hero-opacity,1);transform:translate3d(0,var(--hero-y,0px),0)}
+html.has-story-motion .portfolio-card a{position:relative;overflow:hidden}
+html.has-story-motion .portfolio-card a img{transform:scale(var(--card-scale,1.08)) translate3d(0,var(--card-y,0px),0);transition:none}
+html.has-story-motion .portfolio-card a:hover img{transform:scale(calc(var(--card-scale,1.08) + .02)) translate3d(0,var(--card-y,0px),0)}
+html.has-story-motion .collection-hero>img{transform:scale(var(--hero-scale,1))}
+html.has-story-motion .collection-hero__text{transform:translate3d(0,var(--hero-y,0px),0);opacity:var(--hero-opacity,1)}
+@media(max-width:650px){html.has-story-motion .story-track{height:135vh;height:135svh}}
+@media(prefers-reduced-motion:reduce){html.has-story-motion .story-track{height:auto}html.has-story-motion .story-track>.story-sticky{position:relative}html.has-story-motion .story-track .collection-film-heading,html.has-story-motion .film-hero .hero__content,html.has-story-motion .collection-hero__text,html.has-story-motion .portfolio-card a img,html.has-story-motion .collection-hero>img,html.has-story-motion .film-hero video,html.has-story-motion .film-hero .hero__bg,html.has-story-motion .story-track .collection-motion video,html.has-story-motion .story-track .collection-motion__poster{transform:none;opacity:1}html.has-story-motion .story-track .collection-motion video:not(.is-playing video){opacity:0}}
