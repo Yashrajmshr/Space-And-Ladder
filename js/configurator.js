@@ -478,6 +478,7 @@
         addons: addonNames
       };
       if (dimensions) record.customDimensions = dimensions;
+      try { if(app.dataset.previewDetails) record.previewDetails=JSON.parse(app.dataset.previewDetails); } catch(e) {}
       return record;
     }
 
