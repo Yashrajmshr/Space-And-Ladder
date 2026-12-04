@@ -153,3 +153,13 @@ body.sl-home .nav:not(.nav--scrolled):not(.sl-menu-open):not(:focus-within) .sl-
 .sl-detail-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding-block:18px;border-bottom:1px solid var(--border)}.sl-detail-controls label{display:block;font-size:.77rem;color:var(--ink)}.sl-detail-controls select{display:block;width:100%;border:1px solid var(--border);padding:9px;background:var(--white);color:var(--ink);margin-top:6px}.sl-detail-controls output{display:block;font-size:.73rem;color:var(--text-light)}
 @media(min-width:1191px) and (max-width:1450px){.sl-studio-nav{display:none}.sl-nav-trigger{display:none!important}}
 @media(max-width:768px){.sl-studio-nav{display:none}.sl-detail-controls{grid-template-columns:1fr}}
+
+/* Progressive loading polish; no preloader, overlays or artificial delays. */
+.nav__logo-img{animation:sl-logo-enter .45s ease-out both}
+@keyframes sl-logo-enter{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+.gallery-expanded__image,.layout-choice__img,.studio-image-wrap,.studio-upload,.sl-megamenu img{background-color:var(--ivory-deep)}
+.sl-media-pending{opacity:.35}
+.sl-media-pending,.sl-media-ready{transition:opacity .38s ease}
+.sl-media-ready{opacity:1}
+.sl-discovery-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.nav__logo-img{animation:none}.sl-media-pending,.sl-media-ready{transition:none}}
