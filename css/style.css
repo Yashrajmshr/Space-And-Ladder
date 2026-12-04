@@ -2797,3 +2797,17 @@ html.has-reveal .reveal:not(.is-visible) {
 .nav__logo{margin-left:0;margin-right:auto;justify-content:flex-start;text-align:left}
 @media(min-width:1191px){.nav__links{margin-left:0}}
 @media(max-width:768px){.nav__inner{padding-left:16px;padding-right:16px}}
+
+/* Step 4 — live budget estimate */
+.estimate-panel .estimate-rate{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.estimate-rate span{font-size:.83rem;color:var(--text)}
+.estimate-rate strong{color:var(--ink);font-size:1rem}
+.estimate-area{max-width:440px;margin-bottom:20px}
+.estimate-area input{width:100%;min-height:48px;font-size:16px}
+.estimate-area .sl-caption{margin-top:8px;line-height:1.55}
+.estimate-result{background:var(--ivory);border:1px solid var(--border);padding:clamp(18px,3vw,30px);margin:18px 0;color:var(--ink)}
+.estimate-result>span{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light)}
+.estimate-result strong{display:block;font:600 clamp(1.45rem,3.2vw,2.5rem)/1.2 var(--font-display);overflow-wrap:anywhere;margin:12px 0}
+.estimate-result p,.estimate-note{font-size:.82rem;line-height:1.65;color:var(--text-light)}
+.estimate-note{margin:12px 0 0}
+@media(max-width:768px){.estimate-rate{align-items:flex-start;flex-direction:column}.estimate-result{padding:18px}.estimate-result strong{font-size:clamp(1.35rem,5vw,2rem)}}
