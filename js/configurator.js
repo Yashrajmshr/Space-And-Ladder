@@ -915,8 +915,8 @@
               '<input type="tel" id="reg-phone" name="phone" placeholder="10-digit number" required>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="reg-city">City</label>' +
-              '<input type="text" id="reg-city" name="city" placeholder="Your city">' +
+              '<label for="reg-city">City / Service Location</label>' +
+              '<select id="reg-city" name="city" required><option value="" disabled selected>Select your city</option><option value="Delhi">Delhi</option><option value="Faridabad">Faridabad</option><option value="Noida">Noida</option><option value="Greater Noida">Greater Noida</option><option value="Gurugram">Gurugram</option><option value="Jaipur">Jaipur</option><option value="Dehradun">Dehradun</option></select>' +
             '</div>' +
           '</div>' +
           '<div class="form-group">' +
@@ -1001,6 +1001,12 @@
           if (phoneVal.length < 10) {
             fb.className = 'form-feedback is-error';
             fb.textContent = 'Please enter a valid 10-digit mobile number.';
+            return;
+          }
+          if (["Delhi","Faridabad","Noida","Greater Noida","Gurugram","Jaipur","Dehradun"].indexOf(cityVal) === -1) {
+            fb.className = 'form-feedback is-error';
+            fb.textContent = 'Please select your city from our service locations.';
+            document.getElementById('reg-city').focus();
             return;
           }
           if ((emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) || pwVal.length < 6) {
