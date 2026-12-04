@@ -7,6 +7,7 @@
 
   var STORAGE_KEY = 'sl_project_plan_v1';
   var USER_KEY = 'sl_client_session_v1';
+  var CUSTOM_SIZE = { id: 'custom', label: 'Custom', desc: 'Enter room length and width' };
 
   var FINISHES = [
     { id: 'warm-ivory', name: 'Warm Ivory Matte', hex: '#EFECE6' },
@@ -404,32 +405,91 @@
         ? params.get('layout')
         : cat.layouts[0].id,
       size: cat.sizes[1] ? cat.sizes[1].id : cat.sizes[0].id,
+      dimensions: {},
       tier: (params.get('tier') && cat.tiers[params.get('tier')]) ? params.get('tier') : 'premium',
       finish: FINISHES[0].id,
       addons: []
     };
 
+    function getCustomDimensions() {
+      var lengths = ['length', 'width'].map(function (axis) {
+        var feet = state.dimensions[axis + '-ft'] || '';
+        var inches = state.dimensions[axis + '-in'] || '';
+        if (!/^\d*$/.test(feet) || !/^\d*$/.test(inches) || Number(inches) > 11) return 0;
+        var total = Number(feet) * 12 + Number(inches);
+        return Number.isSafeInteger(total) ? total : 0;
+      });
+      if (!lengths[0] || !lengths[1]) return null;
+      return {
+        lengthInches: lengths[0],
+        widthInches: lengths[1],
+        areaSqFt: lengths[0] * lengths[1] / 144
+      };
+    }
+
+    function customSizeLabel(dimensions) {
+      if (!dimensions) return 'Custom (enter dimensions)';
+      function formatLength(inches) {
+        return Math.floor(inches / 12) + ' ft ' + (inches % 12) + ' in';
+      }
+      var area = dimensions.areaSqFt.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      return 'Custom (' + formatLength(dimensions.lengthInches) + ' × ' +
+        formatLength(dimensions.widthInches) + ' · ' + area + ' sq ft)';
+    }
+
+    function renderDimensionFields() {
+      return '<p id="customDimensionHelp">Enter whole feet and 0–11 inches. Each dimension must be greater than zero.</p>' +
+        '<div class="form-row">' + ['Length', 'Width'].map(function (axis) {
+          return '<fieldset class="custom-size__axis"><legend>' + axis + '</legend><div class="form-row">' +
+            ['ft', 'in'].map(function (unit) {
+              var key = axis.toLowerCase() + '-' + unit;
+              var value = state.dimensions[key] || '';
+              return '<div class="form-group"><label for="custom-' + key + '">' +
+                (unit === 'ft' ? 'Feet' : 'Inches') + '</label>' +
+                '<input type="number" id="custom-' + key + '" data-dimension="' + key +
+                '" min="0" step="1" inputmode="numeric" aria-describedby="customDimensionHelp customDimensionError"' +
+                (unit === 'in' ? ' max="11"' : '') + ' value="' +
+                (value && Number.isFinite(Number(value)) ? value : '') + '"></div>';
+            }).join('') + '</div></fieldset>';
+        }).join('') + '</div><p id="customDimensionError" class="custom-size__error" role="alert"></p>';
+    }
+
     function getSelectionRecord() {
       var c = CATEGORY_DATA[state.category];
       var l = c.layouts.find(function (x) { return x.id === state.layout; }) || c.layouts[0];
       var s = c.sizes.find(function (x) { return x.id === state.size; }) || c.sizes[0];
-      var t = c.tiers[state.tier];
+      var dimensions = state.size === CUSTOM_SIZE.id ? getCustomDimensions() : null;
       var f = FINISHES.find(function (x) { return x.id === state.finish; }) || FINISHES[0];
       var addonNames = c.addons.filter(function (a) {
         return state.addons.indexOf(a.id) !== -1;
       }).map(function (a) { return a.name; });
 
-      return {
+      var record = {
         uid: state.category + '-' + Date.now(),
         categoryId: c.id,
         categoryName: c.name,
         layoutName: l.name,
-        sizeLabel: s.label,
+        sizeLabel: state.size === CUSTOM_SIZE.id ? customSizeLabel(dimensions) : s.label,
         tierId: state.tier,
         tierLabel: state.tier.charAt(0).toUpperCase() + state.tier.slice(1),
         finishName: f.name,
         addons: addonNames
       };
+      if (dimensions) record.customDimensions = dimensions;
+      return record;
+    }
+
+    function saveCurrentSelection() {
+      if (state.size === CUSTOM_SIZE.id && !getCustomDimensions()) {
+        app.querySelector('#customDimensionError').textContent =
+          'Enter a valid length and width before saving.';
+        var inputs = app.querySelectorAll('[data-dimension]');
+        var invalidInput = Array.from(inputs).find(function (input) { return !input.validity.valid; });
+        (invalidInput || inputs[0]).focus();
+        return false;
+      }
+      savePlan(upsertActiveCategory(loadPlan(), getSelectionRecord()));
+      return true;
     }
 
     function upsertActiveCategory(plan, record) {
@@ -471,9 +531,10 @@
         '</button>';
       }).join('');
 
-      var sizesHtml = c.sizes.map(function (sz) {
+      var sizesHtml = c.sizes.concat(CUSTOM_SIZE).map(function (sz) {
         var sel = sz.id === state.size;
-        return '<button type="button" class="option-btn' + (sel ? ' is-active' : '') + '" data-pick-size="' + sz.id + '">' +
+        return '<button type="button" class="option-btn' + (sel ? ' is-active' : '') + '" data-pick-size="' + sz.id +
+          '" aria-pressed="' + sel + '">' +
           '<strong>' + sz.label + '</strong><span>' + sz.desc + '</span>' +
         '</button>';
       }).join('');
@@ -505,7 +566,8 @@
       var rec = getSelectionRecord();
       var savedListHtml = plan.length ? plan.map(function (p, i) {
         return '<div class="saved-item">' +
-          '<div><strong>' + p.categoryName + ': ' + p.layoutName + '</strong><span>' + p.tierLabel + ' | ' + p.finishName + '</span></div>' +
+          '<div><strong>' + p.categoryName + ': ' + p.layoutName + '</strong><span>' + p.tierLabel + ' | ' + p.finishName + '</span>' +
+          (p.customDimensions ? '<span>' + customSizeLabel(p.customDimensions) + '</span>' : '') + '</div>' +
           '<button type="button" class="saved-item__remove" data-remove-idx="' + i + '">Remove</button>' +
         '</div>';
       }).join('') : '<p style="font-size:0.82rem;">No rooms saved yet. Click "Save Room to Plan" or proceed directly to Client Login with this selection.</p>';
@@ -539,6 +601,7 @@
               '<section class="config-panel">' +
                 '<div class="config-panel__head"><h2>Step 2: Select Room Size</h2><span class="config-panel__hint">Approximate wall or room footprint</span></div>' +
                 '<div class="option-grid option-grid--3">' + sizesHtml + '</div>' +
+                (state.size === CUSTOM_SIZE.id ? '<div class="custom-size">' + renderDimensionFields() + '</div>' : '') +
               '</section>' +
 
               '<section class="config-panel config-panel-enter">' +
@@ -564,7 +627,8 @@
               '<p class="config-sidebar__sub">' + rec.layoutName + ' | ' + rec.tierLabel + '</p>' +
               '<ul class="spec-list">' +
                 '<li><span class="spec-list__key">Layout Type</span><span class="spec-list__val">' + rec.layoutName + '</span></li>' +
-                '<li><span class="spec-list__key">Size Band</span><span class="spec-list__val">' + rec.sizeLabel + '</span></li>' +
+                '<li><span class="spec-list__key">' + (state.size === CUSTOM_SIZE.id ? 'Room Size' : 'Size Band') +
+                '</span><span class="spec-list__val" id="activeSizeLabel">' + rec.sizeLabel + '</span></li>' +
                 '<li><span class="spec-list__key">Finish Tier</span><span class="spec-list__val">' + rec.tierLabel + '</span></li>' +
                 '<li><span class="spec-list__key">Colour Tone</span><span class="spec-list__val">' + rec.finishName + '</span></li>' +
                 '<li><span class="spec-list__key">Add-Ons</span><span class="spec-list__val">' + (rec.addons.length ? rec.addons.join(', ') : 'None selected') + '</span></li>' +
@@ -593,6 +657,7 @@
           var nc = CATEGORY_DATA[next];
           state.layout = nc.layouts[0].id;
           state.size = nc.sizes[1] ? nc.sizes[1].id : nc.sizes[0].id;
+          state.dimensions = {};
           state.addons = [];
           renderConfigurator();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -610,6 +675,15 @@
         btn.addEventListener('click', function () {
           state.size = btn.getAttribute('data-pick-size');
           renderConfigurator();
+          app.querySelector('[data-pick-size="' + state.size + '"]').focus();
+        });
+      });
+
+      app.querySelectorAll('[data-dimension]').forEach(function (input) {
+        input.addEventListener('input', function () {
+          state.dimensions[input.getAttribute('data-dimension')] = input.validity.badInput ? 'invalid' : input.value;
+          app.querySelector('#activeSizeLabel').textContent = customSizeLabel(getCustomDimensions());
+          app.querySelector('#customDimensionError').textContent = '';
         });
       });
 
@@ -652,14 +726,14 @@
       var saveRoomBtn = document.getElementById('saveRoomBtn');
       if (saveRoomBtn) {
         saveRoomBtn.addEventListener('click', function () {
-          var plan = upsertActiveCategory(loadPlan(), getSelectionRecord());
-          savePlan(plan);
+          if (!saveCurrentSelection()) return;
           var order = ['kitchen', 'wardrobe', 'tv-panel', 'vanities'];
           var nextIdx = (order.indexOf(state.category) + 1) % order.length;
           state.category = order[nextIdx];
           var nc = CATEGORY_DATA[state.category];
           state.layout = nc.layouts[0].id;
           state.size = nc.sizes[1] ? nc.sizes[1].id : nc.sizes[0].id;
+          state.dimensions = {};
           state.addons = [];
           renderConfigurator();
           var msg = document.getElementById('configSaveMsg');
@@ -674,8 +748,7 @@
       var finishBtn = document.getElementById('finishToLoginBtn');
       if (finishBtn) {
         finishBtn.addEventListener('click', function () {
-          var plan = upsertActiveCategory(loadPlan(), getSelectionRecord());
-          savePlan(plan);
+          if (!saveCurrentSelection()) return;
           window.location.href = 'login.html';
         });
       }
