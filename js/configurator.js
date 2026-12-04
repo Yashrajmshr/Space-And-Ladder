@@ -851,7 +851,7 @@
 
         authCard.innerHTML =
           '<div class="portal-welcome">' +
-            '<h3>Logged in: ' + safeHtml(user.name) + '</h3>' +
+            '<h3>Welcome, ' + safeHtml(user.name) + '</h3>' +
             '<p>Reference ID: ' + safeHtml(user.refId) + ' | ' + plan.length + ' configured unit(s) linked to ' + safeHtml(user.contact) + '.</p>' +
           '</div>' +
           '<p style="font-size:0.9rem;margin-bottom:18px;">Your saved room plan is ready. Generate your estimated quotation PDF and share it with Space &amp; Ladder on WhatsApp.</p>' +
@@ -904,6 +904,7 @@
         '</div>' +
 
         '<form id="signInForm" class="auth-pane is-active" novalidate>' +
+          '<div class="form-group"><label for="login-name">Full Name</label><input type="text" id="login-name" name="name" autocomplete="name" placeholder="Enter your full name" maxlength="100" required></div>' +
           '<div class="form-group">' +
             '<label for="login-identifier">Mobile Number or Email</label>' +
             '<input type="text" id="login-identifier" name="identifier" placeholder="Mobile number or email address" required>' +
@@ -967,9 +968,11 @@
         signInForm.addEventListener('submit', function (e) {
           e.preventDefault();
           var idVal = document.getElementById('login-identifier').value.trim();
+          var signName=document.getElementById('login-name').value.trim();
           var pwVal = document.getElementById('login-password').value;
           var fb = signInForm.querySelector('.form-feedback');
 
+          if(signName.length<2){fb.className='form-feedback is-error';fb.textContent='Please enter your full name.';document.getElementById('login-name').focus();return;}
           if (idVal.length < 5 || pwVal.length < 4) {
             fb.className = 'form-feedback is-error';
             fb.textContent = 'Please enter a valid mobile number or email and password (at least 4 characters).';
@@ -980,7 +983,7 @@
           var signPhone=idVal.indexOf('@')===-1?idVal:document.getElementById('login-phone').value.trim();
           if(signPhone.replace(/\D/g,'').length<10){fb.className='form-feedback is-error';fb.textContent='Enter a valid mobile number for your WhatsApp quotation.';return;}
           var sessionUser = {
-            name: idVal.indexOf('@') !== -1 ? idVal.split('@')[0] : 'Client',
+            name: signName,
             phone: signPhone,
             email: signEmail,
             contact: idVal,
