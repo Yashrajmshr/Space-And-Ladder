@@ -120,9 +120,33 @@
 #home .hero__actions .btn--outline-white{background:#ffffff19;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:#ffffff8c}
 @media(max-width:768px){#home .hero__glass{padding:20px;border-radius:14px}#home .hero__glass h1.hero__glass-title{font-size:clamp(2.05rem,7.5vw,3.8rem)}#home .hero__glass-chip{padding:9px 10px;margin-bottom:16px}#home .hero__glass-line{border-radius:7px}#home .hero__glass-description>span{padding:10px 12px}}
 
-/* Borderless clear glass hero */
-#home .hero__glass{background:rgba(30,28,25,.08);border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
-#home .hero__glass-chip,#home .hero__glass-line,#home .hero__glass-description>span{background:rgba(30,28,25,.13);border:0;box-shadow:none;border-radius:0;backdrop-filter:blur(4px) saturate(115%);-webkit-backdrop-filter:blur(4px) saturate(115%)}
-#home .hero__actions .btn{border:0;box-shadow:none}
-#home .hero__actions .btn--outline-white{background:rgba(25,23,20,.24);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-#home .hero__glass-line,#home .hero__glass-description>span{ text-shadow:0 2px 8px rgba(0,0,0,.6)}
+
+/* Clear border-free glass, including all nested text surfaces. */
+#home .hero__glass,
+#home .hero__glass-chip,
+#home .hero__glass-line,
+#home .hero__glass-description > span {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+#home .hero__glass {
+  background: rgba(30,28,25,.06) !important;
+  backdrop-filter: blur(3px) saturate(110%);
+  -webkit-backdrop-filter: blur(3px) saturate(110%);
+}
+#home .hero__glass-chip,
+#home .hero__glass-line,
+#home .hero__glass-description > span {
+  background: rgba(30,28,25,.12) !important;
+  backdrop-filter: blur(5px) saturate(115%);
+  -webkit-backdrop-filter: blur(5px) saturate(115%);
+}
+#home .hero__glass-line,
+#home .hero__glass-description > span {
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+#home .hero__actions .btn {border:0 !important;box-shadow:none !important;}
+#home .hero__actions .btn--outline-white {background:rgba(25,23,20,.24);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+#home .hero__actions a:focus-visible {outline:2px solid #fff;outline-offset:4px;}
