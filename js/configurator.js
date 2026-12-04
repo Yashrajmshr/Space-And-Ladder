@@ -650,7 +650,7 @@
 
       bindConfiguratorEvents();
       if (window.SpaceLadderExperience) window.SpaceLadderExperience.mount(app, function(){
-        return {record:getSelectionRecord(),layout:state.layout,hex:(FINISHES.find(function(f){return f.id===state.finish;})||FINISHES[0]).hex,valid:state.size!==CUSTOM_SIZE.id||!!getCustomDimensions()};
+        return {record:getSelectionRecord(),layout:state.layout,size:state.size,hex:(FINISHES.find(function(f){return f.id===state.finish;})||FINISHES[0]).hex,valid:state.size!==CUSTOM_SIZE.id||!!getCustomDimensions()};
       },loadPlan);
     }
 
