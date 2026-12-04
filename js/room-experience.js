@@ -22,7 +22,7 @@ window.SpaceLadderExperience={mount:function(app,read,saved){
  panel.insertBefore(host,panel.querySelector('.config-sidebar__actions'));
  var svg=host.querySelector('svg'),tabs=host.querySelector('.sl-preview-tabs'),range=host.querySelector('input'),meta=host.querySelector('.sl-preview-meta'),status=host.querySelector('[role=status]'),mode='3d';
  function draw(){
-  var data=read(),p=data.record,custom=p.customDimensions,ratio=custom?Math.max(.65,Math.min(1.7,custom.lengthInches/custom.widthInches)):1.25,W=5*ratio,D=5,boxes=[],finish=data.hex||'#c7a27a';
+  var data=read(),p=data.record,custom=p.customDimensions,presetRatios={compact:1.33,standard:1.25,spacious:1.2,'2-door':.9,'3-door':1.25,'4-door':1.7,'compact-tv':.95,'living-tv':1.35,'feature-tv':1.7,powder:.7,'single-bath':1,'master-double':1.5},ratio=custom?Math.max(.65,Math.min(1.7,custom.lengthInches/custom.widthInches)):(presetRatios[data.size]||1.25),W=5*ratio,D=5,boxes=[],finish=data.hex||'#c7a27a';
   function box(x,y,z,w,d,h,color){boxes.push({x:x,y:y,z:z,w:w,d:d,h:h,c:color});}
   function cabinets(x,y,w,d,h){box(x,y,0,w,d,h,finish);box(x,y,h,w,d,.12,'#e8e0d3');}
   box(0,0,-.12,W,D,.12,'#d7c8b4');
@@ -41,7 +41,7 @@ window.SpaceLadderExperience={mount:function(app,read,saved){
   }else{
    var z=data.layout==='wall-hung'?.45:0;box(W*.19,.15,z,W*.62,1,.85,finish);box(W*.19,.15,z+.85,W*.62,1,.13,'#f5f1e8');box(W*.37,.42,z+.98,W*.26,.46,.16,'#fff');if(data.layout==='double-sink'){box(W*.24,.42,z+.98,W*.2,.46,.16,'#fff');box(W*.56,.42,z+.98,W*.2,.46,.16,'#fff');}box(W*.24,.12,1.65,W*.52,.1,.8,'#b9c3c0');
   }
-  if(mode==='3d'){box(0,0,0,W,.08,3.15,'#eee6d9');box(0,0,0,.08,D,3.15,'#e7ded0');}
+  if(mode==='3d'){box(0,0,0,W,.08,.2,'#eee6d9');box(0,0,0,.08,D,.2,'#e7ded0');}
   svg.replaceChildren();
   if(mode==='plan'){
    var sc=Math.min(330/W,235/D),ox=(420-W*sc)/2,oy=(300-D*sc)/2;
