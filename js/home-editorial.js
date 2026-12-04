@@ -33,3 +33,18 @@
  },{threshold:.18});
  nodes.forEach(function(node,i){node.style.setProperty('--why-delay',(i%3*90)+'ms');observer.observe(node);});
 })();
+
+
+(function(){
+ 'use strict';
+ var process=document.getElementById('process');
+ if(!process||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+   if(!entry.isIntersecting)return;
+   entry.target.classList.add('process-entered');
+   observer.unobserve(entry.target);
+  });
+ },{threshold:.18});
+ process.querySelectorAll('.process-stage').forEach(function(stage,i){stage.style.setProperty('--process-delay',(i*85)+'ms');observer.observe(stage);});
+})();
