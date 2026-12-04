@@ -205,3 +205,38 @@
 .footer--editorial .footer__bottom p,.footer--editorial .footer__bottom-links a{color:#bdb5aa}
 @media(max-width:768px){.closing-hero.cta-banner{min-height:65vh;padding:64px 0}.closing-hero__inner{padding:0 24px}.closing-hero.cta-banner h2{font-size:clamp(2.9rem,10vw,4.4rem)}.closing-hero__shade{background:linear-gradient(90deg,rgba(21,19,16,.76),rgba(21,19,16,.28))}.closing-hero .cta-banner__actions{align-items:flex-start}.footer--editorial>.container{padding-left:24px;padding-right:24px}}
 @media(max-width:480px){.closing-hero .cta-banner__actions{align-items:stretch}}
+
+/* Mixed-media architectural collections */
+.design-story{padding:clamp(56px,8vw,110px) 0;background:#fbfaf7;color:#302a24}
+.design-story__intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:end;margin-bottom:42px}
+.design-story__intro h2{font-size:clamp(2.7rem,5vw,4.8rem);line-height:1.04;font-weight:500;margin:12px 0 0;letter-spacing:-.025em}
+.design-story__intro p{max-width:510px;line-height:1.8;margin:0}
+.design-story__details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.design-story__details article{border-top:1px solid #c9beb0;padding-top:21px}
+.design-story__details article>span{display:block;font-size:.72rem;color:#8d4936;letter-spacing:.12em;margin-bottom:14px}
+.design-story__details h3{font-family:inherit;font-weight:600;font-size:1rem;margin-bottom:8px}
+.design-story__details p{font-size:.85rem;line-height:1.65;color:#625b51}
+.gallery-chapter{margin-top:clamp(44px,7vw,90px)}
+.gallery-chapter__heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #c9beb0;padding-bottom:14px;margin-bottom:27px}
+.gallery-chapter__heading h3{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:500;line-height:1.15}
+.gallery-chapter__heading span{font-size:.73rem;color:#685c50;text-transform:uppercase;letter-spacing:.09em}
+.project-film{position:relative;margin:clamp(38px,6vw,78px) 0;background:#25221e;color:#fff;display:grid;grid-template-columns:1.7fr 1fr;align-items:stretch}
+.project-film__visual{position:relative;min-height:330px;aspect-ratio:16/10;overflow:hidden}
+.project-film__visual img,.project-film__visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:none;transform:none}
+.project-film__visual video{opacity:0;pointer-events:none}
+.project-film__visual.is-video-playing video{opacity:1}
+.project-film__copy{padding:clamp(25px,4vw,58px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.project-film__copy .section-eyebrow{color:#dfc7ab}
+.project-film__copy h3{font-size:clamp(2rem,3vw,3.6rem);font-weight:500;line-height:1.06;color:white;margin:14px 0 18px}
+.project-film__copy p{color:#ded7cc;line-height:1.75;font-size:.9rem}
+.project-film__copy a{color:#fff;border-bottom:1px solid #fff8;padding-bottom:5px;margin-top:22px}
+.project-film__copy a:focus-visible{outline:2px solid white;outline-offset:4px}
+.project-film--reverse{grid-template-columns:1fr 1.7fr}
+.project-film--reverse .project-film__visual{order:2}
+.client-approach{background:#eae3d8;padding:clamp(50px,7vw,88px) 0}
+.client-approach .container{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center}
+.client-approach h2{font-size:clamp(2.4rem,4.5vw,4.2rem);font-weight:500;line-height:1.04;margin:12px 0}
+.client-approach p{line-height:1.75;max-width:530px;margin-bottom:22px}
+@media(max-width:1000px){.design-story__details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.design-story__intro,.client-approach .container,.project-film,.project-film--reverse{grid-template-columns:1fr}.project-film--reverse .project-film__visual{order:0}.project-film__visual{min-height:0;aspect-ratio:16/10}.gallery-chapter__heading{align-items:flex-start}.project-film__copy{padding:28px}.design-story__details{gap:20px}}
+@media(max-width:420px){.design-story__details{grid-template-columns:1fr}.gallery-chapter__heading{display:block}.gallery-chapter__heading span{display:block;margin-top:8px}}
