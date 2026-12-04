@@ -871,9 +871,20 @@
 
         var generateBtn=document.getElementById('generateQuoteBtn');
         if(generateBtn)generateBtn.addEventListener('click',function(){
-          if(!window.SpaceLadderLead)return;
-          var result=window.SpaceLadderLead.dispatch({name:user.name,phone:user.phone||user.contact,city:user.city||''});
-          window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),result);
+          var status=document.getElementById('portalQuoteStatus');
+          if(!status)return;
+          status.className='form-feedback is-success';
+          status.textContent='Preparing your quotation PDF…';
+          try{
+            if(!window.SpaceLadderLead||typeof window.SpaceLadderLead.dispatch!=='function'||typeof window.SpaceLadderLead.showQuoteResult!=='function')throw Error('Quotation tools not loaded');
+            var result=window.SpaceLadderLead.dispatch({name:user.name,phone:user.phone||user.contact,city:user.city||''});
+            window.SpaceLadderLead.showQuoteResult(status,result);
+          }catch(e){
+            status.className='form-feedback is-error';
+            status.textContent='Quotation could not be generated. Please reload the page and try again, or contact us on WhatsApp.';
+            var fallback=document.createElement('a');fallback.href=waDirectUrl;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='Open WhatsApp';fallback.className='btn btn--outline btn--sm';fallback.style.marginTop='8px';status.appendChild(fallback);
+          }
+          status.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
         });
         var logoutBtn = document.getElementById('logoutClientBtn');
         if (logoutBtn) {
@@ -986,7 +997,7 @@
             }, true);
           }
           renderAuthState();
-          if(delivery){window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),delivery);}
+          if(delivery){var quoteStatus=document.getElementById('portalQuoteStatus');if(quoteStatus){quoteStatus.classList.add('is-success');window.SpaceLadderLead.showQuoteResult(quoteStatus,delivery);}}
         });
       }
 
@@ -1044,7 +1055,7 @@
             }, true);
           }
           renderAuthState();
-          if(delivery){window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),delivery);}
+          if(delivery){var quoteStatus=document.getElementById('portalQuoteStatus');if(quoteStatus){quoteStatus.classList.add('is-success');window.SpaceLadderLead.showQuoteResult(quoteStatus,delivery);}}
         });
       }
     }
