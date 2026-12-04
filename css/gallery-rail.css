@@ -48,3 +48,11 @@
 @media(max-width:1000px){.sl-reference-videos .sl-video-card{flex:1 1 calc((100% - 32px)/3);}.sl-reference-videos .sl-video-card video{height:auto;max-height:70vh;}}
 @media(max-width:600px){.sl-reference-videos .sl-video-card{flex:1 1 calc((100% - 8px)/2);}.sl-reference-videos .sl-video-card:last-child:nth-child(odd){flex-basis:100%;}.sl-reference-videos .sl-video-card video{height:auto;max-height:78vh;}}
 @media(max-width:380px){.sl-reference-videos .sl-video-card{flex-basis:100%;}}
+
+/* Film as background with editorial copy, no standalone section heading. */
+.sl-reference-videos .sl-video-card{position:relative;isolation:isolate;min-height:clamp(300px,40vw,680px);display:flex;align-items:flex-end;}
+.sl-reference-videos .sl-video-card video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:cover;}
+.sl-reference-videos .sl-video-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.23) 48%,rgba(0,0,0,.83) 100%);pointer-events:none;}
+.sl-reference-videos .sl-film-copy{position:relative;width:100%;padding:clamp(14px,2vw,30px);box-sizing:border-box;}
+.sl-reference-videos .sl-film-copy h3{color:#fff;background:none;border:0;padding:0;margin:0;font-size:clamp(1.3rem,2.4vw,2.7rem);line-height:1.08;text-shadow:0 2px 12px #0008;overflow-wrap:break-word;}
+@media(max-width:600px){.sl-reference-videos .sl-video-card{min-height:clamp(240px,65vw,430px);}.sl-reference-videos .sl-film-copy h3{font-size:clamp(1.1rem,4.5vw,1.7rem);}}
