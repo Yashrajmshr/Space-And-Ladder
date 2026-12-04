@@ -82,12 +82,12 @@
 @media(max-width:600px){.home-why-grid{grid-template-columns:minmax(0,1fr)}.home-why-item{padding:19px 0;gap:13px}.home-why-footer{align-items:stretch}.home-why-footer .btn{width:100%;min-height:48px;white-space:normal}}
 
 /* Animated trust highlights — independent of the hero film. */
-.home-why-trust{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin:0 0 clamp(30px,4vw,50px);background:#292620;color:#f7f2e9;border:1px solid #4b4339;overflow:hidden}
+.home-why-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 clamp(30px,4vw,50px);background:#292620;color:#f7f2e9;border:1px solid #4b4339;overflow:hidden}
 .home-why-trust-item{position:relative;padding:clamp(22px,3.4vw,48px);min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px}
 .home-why-trust-item+.home-why-trust-item{border-left:1px solid #ffffff24}
 .home-why-trust-item .home-trust-kicker{font-size:.69rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#dfc5a6}
 .home-why-trust-value{display:block;font-family:var(--font-display);font-size:clamp(1.75rem,3.7vw,3.45rem);font-weight:500;letter-spacing:-.025em;line-height:1.1;color:#fff;overflow-wrap:break-word}
-.home-why-trust-item:first-child .home-why-trust-value{font-size:clamp(3.2rem,6.6vw,6.5rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-why-trust-count .home-why-trust-value{font-size:clamp(3.2rem,6.6vw,6.5rem);font-variant-numeric:tabular-nums;white-space:nowrap}
 .home-why-trust-item p{font-size:.84rem;line-height:1.6;color:#dfd9d0;margin:0}
 .home-why .home-why-item h3{transition:color .25s ease}
 .home-why .home-why-icon{transition:background-color .25s ease,color .25s ease,transform .25s ease}
@@ -96,7 +96,7 @@
 @keyframes homeWhyIcon{from{transform:scale(.82)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:no-preference){.home-why .why-entered{animation:homeWhyEnter .62s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--why-delay,0ms)}.home-why .why-entered .home-why-icon{animation:homeWhyIcon .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--why-delay,0ms)}}
 @media(max-width:900px){.home-why-trust-item{padding:24px 18px}.home-why-trust-value{font-size:clamp(1.45rem,3.4vw,2.6rem)}}
-@media(max-width:600px){.home-why-trust{grid-template-columns:repeat(2,minmax(0,1fr))}.home-why-trust-item:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff24;padding:26px 22px}.home-why-trust-item:nth-child(2){border-left:0}.home-why-trust-item{padding:20px 15px}.home-why-trust-item:first-child .home-why-trust-value{font-size:clamp(3.75rem,13vw,5rem)}.home-why-trust-item p{font-size:.79rem}.home-why-trust-item .home-trust-kicker{font-size:.63rem}}
+@media(max-width:600px){.home-why-trust{grid-template-columns:repeat(2,minmax(0,1fr))}.home-why-trust-item{padding:20px 15px}.home-why-trust-count .home-why-trust-value{font-size:clamp(3.75rem,13vw,5rem)}.home-why-trust-item p{font-size:.79rem}.home-why-trust-item .home-trust-kicker{font-size:.63rem}}
 @media(prefers-reduced-motion:reduce){.home-why .home-why-icon,.home-why .home-why-item h3{transition:none}.home-why .why-entered,.home-why .why-entered .home-why-icon{animation:none!important}}
 
 /* Five-stage process timeline, immediately after Why Us. */
@@ -116,3 +116,8 @@
 @media(max-width:900px){.home-process .process-timeline{grid-template-columns:1fr;gap:0}.process-timeline::before{left:26px;right:auto;top:26px;bottom:38px;width:1px;height:auto}.process-stage{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:20px;row-gap:7px;padding:0 0 30px}.process-stage-number{grid-row:1/5}.process-stage-icon{display:none}.process-stage h3,.process-stage p,.process-stage .process-caption{grid-column:2}.process-stage h3{font-size:1.5rem}.process-stage:last-child{padding-bottom:0}}
 @media(max-width:480px){.process-stage{column-gap:14px;grid-template-columns:46px minmax(0,1fr)}.process-stage-number{width:46px;height:46px;font-size:1.15rem}.process-timeline::before{left:22px}.process-stage p{font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){.process-stage,.process-stage-number{animation:none!important;transition:none!important}}
+
+/* Place the customer trust counter below Built to last and Made for you. */
+.home-why-trust .home-why-trust-count{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff24;align-items:center;text-align:center;padding:clamp(24px,3.5vw,42px)}
+.home-why-trust-count .home-why-trust-value{font-size:clamp(3.2rem,6.6vw,5.5rem)}
+@media(max-width:600px){.home-why-trust .home-why-trust-count{padding:26px 22px}.home-why-trust-count .home-why-trust-value{font-size:clamp(3.75rem,13vw,5rem)}}
