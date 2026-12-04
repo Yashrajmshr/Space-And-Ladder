@@ -2769,3 +2769,9 @@ html.has-reveal .reveal:not(.is-visible) {
 @media(max-width:768px){:root{--nav-height:72px}.nav__inner{padding:0 18px;gap:12px}.nav__logo-img{width:33px;height:36px}.nav__logo-name{font-size:1.13rem}.nav__logo-tagline{font-size:.5rem}.nav__actions{gap:8px}.nav__actions .btn,.nav__login{display:none}}
 @media(max-width:350px){.nav__logo-tagline{display:none}}
 @media(prefers-reduced-motion:reduce){.nav,.nav__link,.nav__link::after,.nav__menu-btn span,.nav__actions .btn{transition:none}}
+
+/* Keep the brand anchored to the left edge of the header. */
+.nav__inner{width:100%;max-width:none;margin:0;padding-left:clamp(18px,2vw,32px);padding-right:clamp(18px,2vw,32px)}
+.nav__logo{margin-left:0;margin-right:auto;justify-content:flex-start;text-align:left}
+@media(min-width:1191px){.nav__links{margin-left:0}}
+@media(max-width:768px){.nav__inner{padding-left:16px;padding-right:16px}}
