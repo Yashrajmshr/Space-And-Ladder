@@ -4,6 +4,10 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.gallery-chapter .gallery-expanded,.sl-video-rail').forEach(function(rail){
  if(!rail.classList.contains('sl-video-rail'))rail.classList.add('sl-design-rail');
  var cards=Array.from(rail.children);if(!cards.length)return;
+ if(rail.classList.contains('sl-video-rail')){
+  if('IntersectionObserver' in window&&!reduce.matches){var filmObserver=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sl-rail-enter');filmObserver.unobserve(e.target);}});},{threshold:.15});cards.forEach(function(c){filmObserver.observe(c);});}
+  return;
+ }
  var controls=document.createElement('div');controls.className='sl-gallery-controls';
  controls.innerHTML='<span class="sl-gallery-position" aria-live="off"></span><button type="button" aria-label="Previous designs">←</button><button type="button" aria-label="Next designs">→</button>';
  rail.before(controls);rail.tabIndex=0;rail.setAttribute('aria-label',rail.closest('.gallery-chapter')?.querySelector('h3')?.textContent||'Reference videos');
