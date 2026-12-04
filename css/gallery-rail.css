@@ -28,3 +28,13 @@
 .sl-video-card h3{font-size:1.08rem;margin:12px 14px 14px;color:var(--ink,#292620)}
 @media(min-width:1001px){.sl-video-rail{grid-auto-columns:calc((100% - 60px)/4)}}
 @media(max-width:600px){.sl-video-rail{grid-auto-columns:72%}}
+
+/* Editorial motion lookbook */
+.sl-reference-videos{background:var(--ivory,#f4efe6);padding-block:clamp(32px,5vw,70px)}
+.sl-reference-videos h2{font-family:var(--font-display,serif);font-size:clamp(2.2rem,4vw,4rem);font-weight:500;letter-spacing:-.03em}
+.sl-reference-videos .section-eyebrow{color:var(--accent,#9b7046)}
+.sl-video-rail .sl-video-card{border-radius:3px;border:0;background:var(--white,#fff);position:relative;box-shadow:0 8px 24px #20180d12}
+.sl-video-card video{aspect-ratio:9/16;object-fit:cover;max-height:none;pointer-events:none}
+.sl-video-card h3{font-family:var(--font-display,serif);font-weight:500;font-size:1.35rem;margin:0;padding:14px 16px;border-bottom:2px solid var(--accent,#a7784e)}
+.sl-video-rail{scroll-snap-type:x proximity}
+@media(prefers-reduced-motion:reduce){.sl-video-card video{pointer-events:none}}
