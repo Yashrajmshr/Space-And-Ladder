@@ -13,7 +13,36 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/portfolio.css?v=hero-video-slideshow-1">
 <link rel="stylesheet" href="css/experience.css?v=dark-logo-1">  <link rel="stylesheet" href="css/home-editorial.css?v=trust-original-3">
-<link rel="stylesheet" href="css/mobile.css?v=mobile-ui-1"></head>
+<link rel="stylesheet" href="css/mobile.css?v=mobile-ui-1">
+<style id="why-us-motion">
+@media (prefers-reduced-motion: no-preference) {
+  #why-us .home-heading.why-entered .section-eyebrow,
+  #why-us .home-heading.why-entered h2,
+  #why-us .home-heading.why-entered p {
+    animation: whyTitleReveal .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  #why-us .home-heading.why-entered h2 { animation-delay: 90ms; }
+  #why-us .home-heading.why-entered p { animation-delay: 180ms; }
+  #why-us .home-why-item.why-entered,
+  #why-us .home-why-trust-item.why-entered {
+    animation: whyTitleReveal .85s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: var(--why-delay,0ms);
+  }
+  #why-us .home-why-item.why-entered .home-why-icon {
+    animation: whyIconReveal .85s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay: var(--why-delay,0ms);
+  }
+  @keyframes whyTitleReveal {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes whyIconReveal {
+    from { opacity: 0; transform: translateY(8px) scale(.75); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+</style>
+</head>
 <body class="home-editorial">
 
   <!-- Top Utility Bar -->
@@ -541,5 +570,19 @@
 
   <script src="js/main.js?v=client-name-1"></script>
   <script src="js/portfolio.js?v=quiet-luxury-2"></script>
-<script src="js/experience.js?v=dark-logo-1"></script><script src="js/home-editorial.js?v=process-3"></script></body>
+<script src="js/experience.js?v=dark-logo-1"></script><script src="js/home-editorial.js?v=process-3"></script>
+<script>
+(function () {
+  var heading = document.querySelector('#why-us .home-heading');
+  if (!heading || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    heading.classList.add('why-entered');
+    observer.disconnect();
+  }, {threshold: .12});
+  observer.observe(heading);
+})();
+</script>
+</body>
 </html>
