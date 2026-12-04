@@ -16,8 +16,22 @@ function printPlan(records){
  records.forEach(function(p){var s=d.createElement('section');d.body.append(s);add(s,'h2',p.categoryName);add(s,'p','Layout: '+p.layoutName);add(s,'p','Size: '+p.sizeLabel);add(s,'p','Tier: '+p.tierLabel+' | Finish: '+p.finishName);add(s,'p','Accessories: '+((p.addons||[]).join(', ')||'None selected'));if(p.previewDetails){var v=p.previewDetails;add(s,'p','Illustrative preview: '+v.moduleWidth+' in module, '+v.depth+' in depth, '+v.height+' in height; '+v.lighting+' lighting, '+v.handle+' handles, '+v.texture+' surface. Not manufacturing dimensions.');}});
  add(d.body,'p','Consultation: +91 95993 44577 · Spaceandladder@gmail.com');var b=add(d.body,'button','Print / Save as PDF');b.onclick=function(){w.print();};w.focus();
 }
-window.SpaceLadderExperience={mount:function(app,read,saved){
+function mountActions(host,read,saved,status){
+ var row=host.querySelector('.sl-action-row'),table=host.querySelector('.sl-compare');
+ function renderCompare(){table.replaceChildren();var items=safeRead();if(!items.length)return;var t=document.createElement('table'),head=t.createTHead().insertRow(),cols=['Design'].concat(items.map(function(_,i){return 'Option '+(i+1);}));cols.forEach(function(x){var th=document.createElement('th');th.textContent=x;head.append(th);});var body=t.createTBody();[['Layout','layoutName'],['Size','sizeLabel'],['Tier','tierLabel'],['Finish','finishName'],['Add-ons','addons']].forEach(function(f){var tr=body.insertRow();tr.insertCell().textContent=f[0];items.forEach(function(p){tr.insertCell().textContent=Array.isArray(p[f[1]])?p[f[1]].join(', ')||'None':p[f[1]]||'—';});});table.append(t,button('Clear comparisons',function(){save([]);renderCompare();}));}
+ row.append(button('Save for comparison',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}var items=safeRead();if(items.length>=3)items.shift();items.push(data.record);status.textContent=save(items)?'Design added to comparison. Up to three options are stored on this device.':'Unable to store design on this device.';renderCompare();}),button('Print / Save PDF',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}printPlan([data.record]);}),button('Download saved room plans',function(){var items=saved();if(!items.length){status.textContent='Save at least one room to export the complete plan.';return;}printPlan(items);}));
+ renderCompare();
+}
+window.SpaceLadderExperience={mount:function(app,read,saved,options){
  var panel=app.querySelector('.config-workspace > div');if(!panel)return;var old=app.querySelector('.sl-room-preview');if(old)old.remove();
+ if(options&&options.hidePreview){
+  delete app.dataset.previewDetails;delete app.dataset.previewMode;delete app.dataset.previewAngle;
+  var simple=document.createElement('section');simple.className='sl-room-preview sl-room-actions';
+  simple.innerHTML='<h3>Compare or download your design</h3><div class="sl-action-row"></div><div class="sl-compare"></div><p class="sl-caption" role="status"></p>';
+  panel.appendChild(simple);
+  mountActions(simple,read,saved,simple.querySelector('[role=status]'));return;
+ }
+
  var host=document.createElement('section');host.className='sl-room-preview';host.innerHTML='<h3>See your room in 3D</h3><p class="sl-caption">Sample 3D view and floor plan. Actual sizes and finishes must be confirmed.</p><div class="sl-preview-tabs"></div><svg role="img" aria-label="Interactive room concept" viewBox="0 0 420 300"></svg><label>Rotate room view <input type="range" min="-180" max="180" value="30" aria-label="Rotate room perspective"></label><p class="sl-caption sl-preview-meta"></p><div class="sl-action-row"></div><div class="sl-compare"></div><p class="sl-caption" role="status"></p>';
  panel.insertBefore(host,panel.firstChild);
  var controls=document.createElement('div');controls.className='sl-detail-controls';
@@ -70,9 +84,6 @@ window.SpaceLadderExperience={mount:function(app,read,saved){
  var three=button('3D view',function(){mode='3d';select();}),plan=button('Floor plan',function(){mode='plan';select();});tabs.append(three,plan);
  function select(){app.dataset.previewMode=mode;three.setAttribute('aria-pressed',String(mode==='3d'));plan.setAttribute('aria-pressed',String(mode==='plan'));draw();}
  range.addEventListener('input',function(){app.dataset.previewAngle=range.value;draw();});app.querySelectorAll('[data-dimension]').forEach(function(el){el.addEventListener('input',draw);});select();
- var row=host.querySelector('.sl-action-row'),table=host.querySelector('.sl-compare');
- function renderCompare(){table.replaceChildren();var items=safeRead();if(!items.length)return;var t=document.createElement('table'),head=t.createTHead().insertRow(),cols=['Design'].concat(items.map(function(_,i){return 'Option '+(i+1);}));cols.forEach(function(x){var th=document.createElement('th');th.textContent=x;head.append(th);});var body=t.createTBody();[['Layout','layoutName'],['Size','sizeLabel'],['Tier','tierLabel'],['Finish','finishName'],['Add-ons','addons']].forEach(function(f){var tr=body.insertRow();tr.insertCell().textContent=f[0];items.forEach(function(p){tr.insertCell().textContent=Array.isArray(p[f[1]])?p[f[1]].join(', ')||'None':p[f[1]]||'—';});});table.append(t,button('Clear comparisons',function(){save([]);renderCompare();}));}
- row.append(button('Save for comparison',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}var items=safeRead();if(items.length>=3)items.shift();items.push(data.record);status.textContent=save(items)?'Design added to comparison. Up to three options are stored on this device.':'Unable to store design on this device.';renderCompare();}),button('Print / Save PDF',function(){var data=read();if(!data.valid){status.textContent='Enter valid custom dimensions first.';return;}printPlan([data.record]);}),button('Download saved room plans',function(){var items=saved();if(!items.length){status.textContent='Save at least one room to export the complete plan.';return;}printPlan(items);}));
- renderCompare();
+ mountActions(host,read,saved,status);
 }};
 })();
