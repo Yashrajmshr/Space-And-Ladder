@@ -14,5 +14,8 @@ document.querySelectorAll('.gallery-chapter .gallery-expanded,.sl-video-rail').f
  rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
  if('IntersectionObserver' in window&&!reduce.matches){var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sl-rail-enter');observer.unobserve(e.target)}})},{threshold:.15});cards.forEach(function(c){observer.observe(c)});}
 });
-document.querySelectorAll('.sl-video-card button[data-instagram]').forEach(function(btn){btn.addEventListener('click',function(){var iframe=document.createElement('iframe');iframe.src='https://www.instagram.com/p/'+btn.dataset.instagram+'/embed/';iframe.title='Instagram design reference';iframe.loading='lazy';iframe.allow='encrypted-media; fullscreen';iframe.allowFullscreen=true;btn.replaceWith(iframe);});});
+var videos=Array.from(document.querySelectorAll('.sl-video-card video'));
+videos.forEach(function(v){v.addEventListener('play',function(){videos.forEach(function(other){if(other!==v)other.pause();});});});
+if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)e.target.pause();});},{threshold:.25});videos.forEach(function(v){vo.observe(v);});}
+document.addEventListener('visibilitychange',function(){if(document.hidden)videos.forEach(function(v){v.pause();});});
 })();
