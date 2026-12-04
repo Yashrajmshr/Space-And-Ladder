@@ -84,9 +84,9 @@
     </div>
   </div>
 
-  <div class="story-track"><section class="hero film-hero story-sticky" id="home">
+  <section class="hero film-hero" id="home">
     <div class="hero__bg" style="background-image:url('images/hero-interior.jpg')"></div>
-    <video id="heroFilm" muted playsinline preload="none" poster="images/hero-interior.jpg" aria-hidden="true" data-src="https://www.pexels.com/download/video/29466031/"></video>
+    <video id="heroFilm" muted loop playsinline preload="none" poster="images/hero-interior.jpg" aria-hidden="true" data-src="https://www.pexels.com/download/video/29466031/"></video>
     <div class="hero__overlay"></div>
     <div class="hero__inner"><div class="hero__content">
       <span class="hero__eyebrow">Space &amp; Ladder / Bespoke modular interiors</span>
@@ -94,8 +94,8 @@
       <p>Thoughtfully designed kitchens, wardrobes, media units and vanities, made to fit the way you live.</p>
       <div class="hero__actions"><a href="projects.html" class="btn btn--white btn--lg">Explore projects</a><a href="#consultation" class="btn btn--outline-white btn--lg">Book a consultation</a></div>
     </div></div>
-    <span class="scrub-hint" hidden>Scroll to explore</span><button type="button" class="scrub-control" aria-pressed="false" hidden>Pause scroll motion</button><div class="scrub-progress" aria-hidden="true"></div>
-  </section></div>
+    <button type="button" id="filmToggle" class="film-toggle" hidden>Pause film</button>
+  </section>
   <div class="container"><p class="portfolio-note" style="margin:12px 0">Featured film: interior design reference.</p></div>
   <section class="portfolio-section" id="projects"><div class="container"><div class="portfolio-heading reveal"><div><span class="section-eyebrow">The spaces we design</span><h2>Interiors, considered.</h2><p>Explore materials, proportions and everyday details that shape a well-designed home.</p></div><a class="portfolio-link" href="projects.html">Explore the project gallery &rarr;</a></div><div class="portfolio-grid"><figure class="portfolio-card reveal"><a href="kitchen-gallery.html" aria-label="Explore Kitchen design"><img src="https://images.pexels.com/photos/10153048/pexels-photo-10153048.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Kitchen in natural light" loading="lazy" width="1200" height="960"></a><figcaption><h3>Kitchen in natural light</h3><span>Kitchen / Inspiration</span></figcaption></figure>
 <figure class="portfolio-card reveal"><a href="wardrobe-gallery.html" aria-label="Explore Wardrobe design"><img src="https://images.pexels.com/photos/6585609/pexels-photo-6585609.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="A quieter bedroom" loading="lazy" width="1200" height="960"></a><figcaption><h3>A quieter bedroom</h3><span>Wardrobe / Inspiration</span></figcaption></figure>
@@ -631,6 +631,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  
-<script src="js/story-motion.js"></script></body>
+  <script src="js/portfolio.js"></script>
+</body>
 </html>
