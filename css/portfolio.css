@@ -240,3 +240,12 @@
 @media(max-width:1000px){.design-story__details{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.design-story__intro,.client-approach .container,.project-film,.project-film--reverse{grid-template-columns:1fr}.project-film--reverse .project-film__visual{order:0}.project-film__visual{min-height:0;aspect-ratio:16/10}.gallery-chapter__heading{align-items:flex-start}.project-film__copy{padding:28px}.design-story__details{gap:20px}}
 @media(max-width:420px){.design-story__details{grid-template-columns:1fr}.gallery-chapter__heading{display:block}.gallery-chapter__heading span{display:block;margin-top:8px}}
+
+/* Configurator entry points for collection and company pages only. */
+.collection-configure{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.collection-configure .btn{padding:13px 22px;min-height:48px;border-radius:3px;font-size:.85rem;font-weight:600;gap:20px;white-space:normal}
+.collection-hero__text .collection-configure .btn{color:#27241f;background:#f7f2e9;border:0}
+.collection-hero__text .collection-configure .btn:hover{background:#fff;color:#171612}
+.collection-hero__text .collection-configure .btn:focus-visible{outline:2px solid white;outline-offset:4px}
+.collection-configure .btn--primary:focus-visible{outline:2px solid #8d4936;outline-offset:4px}
+@media(max-width:480px){.collection-configure{margin-top:18px}.collection-configure .btn{padding:11px 18px;min-height:44px;font-size:.82rem}}
