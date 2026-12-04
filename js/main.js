@@ -544,7 +544,6 @@
   }
   function showQuoteResult(container,result){
     if(!container)return;
-    // The shared feedback style is hidden until a status class is set.
     container.classList.add('form-feedback');
     container.classList.toggle('is-success',!!result.blob);
     container.classList.toggle('is-error',!result.blob);
@@ -552,20 +551,33 @@
     if(container.dataset.quoteUrl){URL.revokeObjectURL(container.dataset.quoteUrl);delete container.dataset.quoteUrl;}
     container.replaceChildren();
     var msg=document.createElement('p');
-    msg.textContent=result.blob?'Your quotation PDF is ready. Share it through WhatsApp to +91 95993 44577, or download it and attach it in the chat.':'Could not create the PDF on this device. You can still open WhatsApp to discuss your plan.';
+    msg.textContent=result.blob?'Your quotation PDF is ready. Download it and open our WhatsApp chat, then attach the PDF using the paperclip and press Send.':'Could not create the PDF on this device. You can still open WhatsApp to discuss your plan.';
     container.appendChild(msg);
-    var chat=document.createElement('a');chat.href=result.waUrl;chat.target='_blank';chat.rel='noopener noreferrer';chat.className='btn btn--accent btn--sm';chat.textContent='Open Space & Ladder on WhatsApp';chat.style.margin='8px 8px 8px 0';container.appendChild(chat);
+    var chat=document.createElement('a');chat.href=result.waUrl||'https://wa.me/919599344577';chat.target='_blank';chat.rel='noopener noreferrer';chat.className='btn btn--accent btn--sm';chat.textContent='Open WhatsApp chat';chat.style.margin='8px 8px 8px 0';container.appendChild(chat);
     if(!result.blob)return;
-    var fileName=result.reference+'.pdf',file=null;
+    var fileName=String(result.reference||'Space-Ladder-Quotation').replace(/[^a-zA-Z0-9-]/g,'')+'.pdf',file=null;
+    var link=document.createElement('a');link.className='btn btn--outline btn--sm';link.style.margin='8px 8px 8px 0';link.textContent='Download PDF separately';link.href=URL.createObjectURL(result.blob);container.dataset.quoteUrl=link.href;link.download=fileName;container.appendChild(link);
+    // Primary action uses a real click-to-chat link, not the OS share sheet.
+    // Download in the same trusted click; the link's default action opens the business chat.
+    // Separate download and chat controls remain available if the browser blocks either action.
+    chat.textContent='Download PDF & open WhatsApp';
+    chat.addEventListener('click',function(){
+      try{link.click();msg.textContent='PDF download requested. In the Space & Ladder WhatsApp chat (+91 95993 44577), attach '+fileName+' using the paperclip, then press Send. If the download did not start, use Download PDF separately.';}
+      catch(e){msg.textContent='Use Download PDF separately, then attach it in the Space & Ladder WhatsApp chat.';}
+    });
+    var plainChat=document.createElement('a');plainChat.href=chat.href;plainChat.target='_blank';plainChat.rel='noopener noreferrer';plainChat.className='btn btn--outline btn--sm';plainChat.style.margin='8px 8px 8px 0';plainChat.textContent='Open chat only';container.appendChild(plainChat);
     try{file=new File([result.blob],fileName,{type:'application/pdf'});}catch(e){}
-    var link=document.createElement('a');link.className='btn btn--outline btn--sm';link.style.margin='8px 8px 8px 0';link.textContent='Download quotation PDF';link.href=URL.createObjectURL(result.blob);container.dataset.quoteUrl=link.href;link.download=fileName;container.appendChild(link);
-    if(file&&navigator.share&&navigator.canShare){
+    if(file&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
       var shareData={files:[file]};
       var canShareFile=false;try{canShareFile=navigator.canShare(shareData);}catch(e){}
       if(canShareFile){
-        var share=document.createElement('button');share.type='button';share.className='btn btn--primary btn--sm';share.style.margin='8px 8px 8px 0';share.textContent='Share PDF on WhatsApp';
-        share.addEventListener('click',function(){try{Promise.resolve(navigator.share(shareData)).catch(function(e){if(e.name!=='AbortError')msg.textContent='File sharing unavailable. Download the PDF and attach it in the WhatsApp chat.';});}catch(e){msg.textContent='File sharing unavailable. Download the PDF and attach it in the WhatsApp chat.';}});
-        container.insertBefore(share,chat);
+        var share=document.createElement('button');share.type='button';share.className='btn btn--outline btn--sm';share.style.margin='8px 8px 8px 0';share.textContent='Share PDF using device';
+        share.addEventListener('click',function(){
+          function fallback(){msg.textContent='Device sharing is unavailable. Use Download PDF & open WhatsApp, then attach the downloaded PDF.';}
+          try{Promise.resolve(navigator.share(shareData)).then(function(){msg.textContent='File handed to device sharing. Choose WhatsApp and the Space & Ladder chat, then confirm Send. If WhatsApp was not available, use Download PDF & open WhatsApp.';},function(e){if(!e||e.name!=='AbortError')fallback();});}catch(e){fallback();}
+        });
+        container.appendChild(share);
+        var help=document.createElement('p');help.textContent='Device sharing is optional: choose WhatsApp and +91 95993 44577 if it appears in your share menu.';help.style.fontSize='.8rem';container.appendChild(help);
       }
     }
   }
