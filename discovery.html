@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Design Discovery | Space &amp; Ladder</title>
+  <title>Find Your Style | Space &amp; Ladder</title>
   <meta name="description" content="Discover interior styles, lighting, materials, storage planning and design guides.">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -23,8 +23,8 @@
         <a href="index.html" class="nav__link">Home</a>
         <a href="kitchen-gallery.html" class="nav__link">Kitchen</a>
         <a href="wardrobe-gallery.html" class="nav__link">Wardrobe</a>
-        <a href="tv-panel-gallery.html" class="nav__link">TV Panel</a>
-        <a href="vanities-gallery.html" class="nav__link">Vanities</a>
+        <a href="tv-panel-gallery.html" class="nav__link">TV Unit</a>
+        <a href="vanities-gallery.html" class="nav__link">Bathroom Cabinets</a>
         <a href="projects.html" class="nav__link">Projects</a>
         <a href="about.html" class="nav__link">About Us</a>
         <a href="index.html#contact" class="nav__link">Contact Us</a>
@@ -47,8 +47,8 @@
     <a href="index.html">Home</a>
     <a href="kitchen-gallery.html">Kitchen</a>
     <a href="wardrobe-gallery.html">Wardrobe</a>
-    <a href="tv-panel-gallery.html">TV Panel</a>
-    <a href="vanities-gallery.html">Vanities</a>
+    <a href="tv-panel-gallery.html">TV Unit</a>
+    <a href="vanities-gallery.html">Bathroom Cabinets</a>
     <a href="projects.html">Projects</a>
     <a href="about.html">About Us</a>
     <a href="login.html">Client Login</a>
@@ -61,16 +61,16 @@
     </div>
   </div>
 <main class="studio-page discovery-page">
-<section class="studio-hero discovery-hero"><div class="container"><span class="section-eyebrow">Space &amp; Ladder / Design discovery</span><h1>Find your way<br><em>to better living.</em></h1><p>Explore the details that make a space personal: style, lighting, material and the way you use it.</p><div class="studio-links"><a href="#styles" class="btn btn--primary">Explore styles &rarr;</a><a href="studio.html" class="btn btn--outline">Back to Design Studio</a></div></div></section>
+<section class="studio-hero discovery-hero"><div class="container"><span class="section-eyebrow">Space &amp; Ladder / Find your style</span><h1>Find your way<br><em>to more beautiful.</em></h1><p>Explore the details that make a space personal: style, lighting, material and the way you use it.</p><div class="studio-links"><a href="#styles" class="btn btn--primary">Explore styles &rarr;</a><a href="studio.html" class="btn btn--outline">Back to Design Studio</a></div></div></section>
 <div class="studio-index"><div class="container"><a href="#styles">Styles</a><a href="#lighting">Lighting</a><a href="#materials">Materials</a><a href="#storage">Storage</a><a href="#quiz">Design quiz</a><a href="#journal">Journal</a><a href="#case-studies">Case studies</a><a href="#compare-tiers">Compare tiers</a></div></div>
-<section class="section studio-section" id="styles"><div class="container"><div class="studio-heading"><span class="section-eyebrow">01 / Shop by style</span><h2>Discover your design language.</h2><p>Five curated style directions, illustrated with original digital palettes. Choose one and carry its finish into the configurator.</p></div><div id="styleCards" class="discovery-styles"></div><div id="styleSelection" class="discovery-result" aria-live="polite"></div></div></section>
-<section class="section studio-section studio-tinted" id="lighting"><div class="container"><div class="studio-heading"><span class="section-eyebrow">02 / Day into night</span><h2>One room. Two atmospheres.</h2><p>Explore an illustrative room in daylight and evening light. This is a digital concept, not a photorealistic lighting simulation.</p></div><div class="studio-two"><div id="lightScene" class="discovery-scene"></div><div class="studio-copy"><div class="studio-room-tabs" role="group" aria-label="Room light setting"><button type="button" data-light="day" aria-pressed="true">Daylight</button><button type="button" data-light="night" aria-pressed="false">Evening</button></div><label class="studio-label" for="lightAmount">Ambient light level <output id="lightValue">70%</output></label><input type="range" id="lightAmount" min="0" max="100" value="70"><h3 id="lightTitle">Natural daylight</h3><p id="lightDescription">Light surfaces and natural shadows keep the room bright and comfortable.</p><a href="configurator.html" class="btn btn--outline">Explore the room configurator</a></div></div></div></section>
-<section class="section studio-section" id="materials"><div class="container"><div class="studio-heading"><span class="section-eyebrow">03 / Material experience</span><h2>Build a palette that feels like you.</h2><p>Combine cabinet, countertop, hardware and wall finish tones. Digital textures are illustrative; approve physical samples before production.</p></div><div class="studio-two"><div class="studio-copy" id="materialControls"></div><div><div id="materialBoard" class="discovery-material-board"></div><div class="studio-links"><button class="btn btn--primary" id="materialSave" type="button">Save my moodboard</button><button class="btn btn--outline" id="materialReset" type="button">Reset</button><a class="btn btn--outline" id="materialConfigure" href="configurator.html">Use cabinet tone</a></div><p id="materialStatus" class="studio-note" role="status"></p></div></div></div></section>
-<section class="section studio-section studio-tinted" id="storage"><div class="container"><div class="studio-heading"><span class="section-eyebrow">04 / Storage intelligence</span><h2>Make space for what matters.</h2><p>Plan kitchen or wardrobe modules with a visual storage layout. This schematic is a starting point for your designer, not a dimensioned construction drawing.</p></div><div class="studio-two"><div class="studio-copy"><label class="studio-label" for="storageRoom">Room</label><select id="storageRoom"><option value="kitchen">Kitchen</option><option value="wardrobe">Wardrobe</option></select><div id="storageControls"></div><button id="storageSave" type="button" class="btn btn--primary">Save storage brief</button><a id="storageConfigure" href="configurator.html?category=kitchen" class="btn btn--outline">Configure room</a><p id="storageStatus" class="studio-note" role="status"></p></div><div><div id="storageDrawing" class="discovery-storage" aria-label="Illustrative storage layout"></div><p id="storageSummary" class="studio-note" aria-live="polite"></p></div></div></div></section>
-<section class="section studio-section" id="quiz"><div class="container"><div class="studio-heading"><span class="section-eyebrow">05 / Personal design quiz</span><h2>Tell us how you live.</h2><p>Answer six questions for a style, finish and room-planning suggestion based on your selections.</p></div><form id="designQuiz" class="discovery-quiz"><div id="quizFields"></div><button type="submit" class="btn btn--primary">Discover my style &rarr;</button></form><div id="quizResult" class="discovery-result" aria-live="polite"></div></div></section>
-<section class="section studio-section studio-tinted" id="journal"><div class="container"><div class="studio-heading"><span class="section-eyebrow">06 / The design journal</span><h2>Ideas worth living with.</h2><p>Practical design notes on planning, materials, storage and everyday care.</p></div><div id="journalArticles" class="discovery-journal"></div></div></section>
-<section class="section studio-section" id="case-studies"><div class="container"><div class="studio-heading"><span class="section-eyebrow">07 / Concept case studies</span><h2>Behind the design decisions.</h2><p>Four illustrative project briefs exploring layout, challenges and finish choices. These are example concepts and reference photographs, not verified completed client installations.</p></div><div id="caseTabs" class="studio-room-tabs" role="group" aria-label="Select a concept case study"></div><div id="caseContent" class="studio-two"></div></div></section>
-<section class="section studio-section studio-tinted" id="compare-tiers"><div class="container"><div class="studio-heading"><span class="section-eyebrow">08 / Compare specifications</span><h2>Find the finish tier for your home.</h2><p>Compare the existing Basic, Premium and Luxury specifications by product category. Timelines are indicative and subject to final approval.</p></div><label for="tierRoom" class="studio-label">Product category</label><select id="tierRoom" class="discovery-select"><option value="kitchen">Kitchen</option><option value="wardrobe">Wardrobe</option><option value="tv-panel">TV panel</option><option value="vanities">Vanities</option></select><div id="tierTable" class="discovery-table"></div></div></section>
+<section class="section studio-section" id="styles"><div class="container"><div class="studio-heading"><span class="section-eyebrow">01 / Shop by style</span><h2>Choose your favourite interior style</h2><p>Five curated style directions, illustrated with original digital palettes. Choose one and carry its finish into the room planner.</p></div><div id="styleCards" class="discovery-styles"></div><div id="styleSelection" class="discovery-result" aria-live="polite"></div></div></section>
+<section class="section studio-section studio-tinted" id="lighting"><div class="container"><div class="studio-heading"><span class="section-eyebrow">02 / Day into night</span><h2>See your room by day and night</h2><p>Explore an illustrative room in daylight and evening light. This is a digital concept, not a photorealistic lighting simulation.</p></div><div class="studio-two"><div id="lightScene" class="discovery-scene"></div><div class="studio-copy"><div class="studio-room-tabs" role="group" aria-label="Room light setting"><button type="button" data-light="day" aria-pressed="true">Daylight</button><button type="button" data-light="night" aria-pressed="false">Evening</button></div><label class="studio-label" for="lightAmount">Ambient light level <output id="lightValue">70%</output></label><input type="range" id="lightAmount" min="0" max="100" value="70"><h3 id="lightTitle">Natural daylight</h3><p id="lightDescription">Light surfaces and natural shadows keep the room bright and comfortable.</p><a href="configurator.html" class="btn btn--outline">Explore the room room planner</a></div></div></div></section>
+<section class="section studio-section" id="materials"><div class="container"><div class="studio-heading"><span class="section-eyebrow">03 / Mix and match materials</span><h2>Mix and match colours and materials</h2><p>Combine cabinet, countertop, hardware and wall finish tones. Digital textures are illustrative; approve physical samples before production.</p></div><div class="studio-two"><div class="studio-copy" id="materialControls"></div><div><div id="materialBoard" class="discovery-material-board"></div><div class="studio-links"><button class="btn btn--primary" id="materialSave" type="button">Save my colour and material board</button><button class="btn btn--outline" id="materialReset" type="button">Reset</button><a class="btn btn--outline" id="materialConfigure" href="configurator.html">Use cabinet tone</a></div><p id="materialStatus" class="studio-note" role="status"></p></div></div></div></section>
+<section class="section studio-section studio-tinted" id="storage"><div class="container"><div class="studio-heading"><span class="section-eyebrow">04 / Storage planner</span><h2>Plan your storage</h2><p>Plan kitchen or wardrobe modules with a visual storage layout. This schematic is a starting point for your designer, not a dimensioned construction drawing.</p></div><div class="studio-two"><div class="studio-copy"><label class="studio-label" for="storageRoom">Room</label><select id="storageRoom"><option value="kitchen">Kitchen</option><option value="wardrobe">Wardrobe</option></select><div id="storageControls"></div><button id="storageSave" type="button" class="btn btn--primary">Save storage brief</button><a id="storageConfigure" href="configurator.html?category=kitchen" class="btn btn--outline">Configure room</a><p id="storageStatus" class="studio-note" role="status"></p></div><div><div id="storageDrawing" class="discovery-storage" aria-label="Illustrative storage layout"></div><p id="storageSummary" class="studio-note" aria-live="polite"></p></div></div></div></section>
+<section class="section studio-section" id="quiz"><div class="container"><div class="studio-heading"><span class="section-eyebrow">05 / Personal design quiz</span><h2>Find the right design for your home</h2><p>Answer six questions for a style, finish and room-planning suggestion based on your selections.</p></div><form id="designQuiz" class="discovery-quiz"><div id="quizFields"></div><button type="submit" class="btn btn--primary">Discover my style &rarr;</button></form><div id="quizResult" class="discovery-result" aria-live="polite"></div></div></section>
+<section class="section studio-section studio-tinted" id="journal"><div class="container"><div class="studio-heading"><span class="section-eyebrow">06 / Home design tips</span><h2>Helpful home design tips</h2><p>Practical design notes on planning, materials, storage and everyday care.</p></div><div id="journalArticles" class="discovery-journal"></div></div></section>
+<section class="section studio-section" id="case-studies"><div class="container"><div class="studio-heading"><span class="section-eyebrow">07 / Example room designs</span><h2>Explore example room designs</h2><p>Four illustrative project briefs exploring layout, challenges and finish choices. These are example concepts and reference photographs, not verified completed client installations.</p></div><div id="caseTabs" class="studio-room-tabs" role="group" aria-label="Select a concept case study"></div><div id="caseContent" class="studio-two"></div></div></section>
+<section class="section studio-section studio-tinted" id="compare-tiers"><div class="container"><div class="studio-heading"><span class="section-eyebrow">08 / Compare packages</span><h2>Compare material and finish packages</h2><p>Compare the existing Basic, Premium and Luxury specifications by product category. Timelines are estimated and subject to final approval.</p></div><label for="tierRoom" class="studio-label">Product category</label><select id="tierRoom" class="discovery-select"><option value="kitchen">Kitchen</option><option value="wardrobe">Wardrobe</option><option value="tv-panel">TV unit</option><option value="vanities">Bathroom Cabinets</option></select><div id="tierTable" class="discovery-table"></div></div></section>
 </main><footer class="footer footer--editorial">
     <div class="container">
       <div class="footer__grid">
@@ -82,7 +82,7 @@
               <span class="footer__logo-tag">Designing Spaces, Elevating Lifestyle</span>
             </div>
           </a>
-          <p>Custom modular kitchens, wardrobes, TV panels, and bathroom vanities built to order in Basic, Premium, and Luxury tiers.</p>
+          <p>Custom modular kitchens, wardrobes, TV units, and bathroom vanities built to order in Basic, Premium, and Luxury tiers.</p>
           <div class="footer__contact">
             <div>Phone: <a href="tel:+919599344577">+91 95993 44577</a> / <a href="tel:+919599344588">+91 95993 44588</a></div>
             <div>Email: <a href="mailto:Spaceandladder@gmail.com">Spaceandladder@gmail.com</a></div>
@@ -94,12 +94,12 @@
           <ul class="footer__links">
             <li><a href="kitchen-gallery.html">Modular Kitchen</a></li>
             <li><a href="wardrobe-gallery.html">Custom Wardrobe</a></li>
-            <li><a href="tv-panel-gallery.html">TV Panel</a></li>
-            <li><a href="vanities-gallery.html">Bathroom Vanities</a></li>
+            <li><a href="tv-panel-gallery.html">TV Unit</a></li>
+            <li><a href="vanities-gallery.html">Bathroom Cabinets</a></li>
           </ul>
         </div>
         <div>
-          <h4>Finish Tiers</h4>
+          <h4>Finish Packages</h4>
           <ul class="footer__links">
             <li><a href="index.html#estimator">Basic Tier</a></li>
             <li><a href="index.html#estimator">Premium Tier</a></li>
@@ -130,4 +130,4 @@
         </div>
       </div>
     </div>
-  </footer><script src="js/main.js?v=mobile-ui-1"></script><script src="js/experience.js?v=theme-icon-1"></script><script src="js/discovery.js?v=1"></script></body></html>
+  </footer><script src="js/main.js?v=india-copy-1"></script><script src="js/experience.js?v=india-copy-1"></script><script src="js/discovery.js?v=india-copy-1"></script></body></html>
