@@ -865,7 +865,7 @@
             '<a href="' + waDirectUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--accent btn--sm">Send Plan on WhatsApp</a>' +
             '<a href="configurator.html" class="btn btn--primary btn--sm">Edit Room Designs</a>' +
             '<button type="button" class="btn btn--outline btn--sm" id="logoutClientBtn">Sign Out</button>' +
-          '</div>';
+          '</div><div id="portalQuoteStatus" role="status" class="form-feedback"></div>';
 
         var logoutBtn = document.getElementById('logoutClientBtn');
         if (logoutBtn) {
@@ -888,6 +888,8 @@
             '<label for="login-identifier">Mobile Number or Email</label>' +
             '<input type="text" id="login-identifier" name="identifier" placeholder="Mobile number or email address" required>' +
           '</div>' +
+          '<div class="form-group"><label for="login-email">Email for your quotation (if using mobile number)</label><input type="email" id="login-email" placeholder="you@email.com"></div>' +
+          '<div class="form-group"><label for="login-phone">Mobile number (if using email)</label><input type="tel" id="login-phone" placeholder="10-digit mobile number"></div>' +
           '<div class="form-group">' +
             '<label for="login-password">Password</label>' +
             '<input type="password" id="login-password" name="password" placeholder="Enter your password" required>' +
@@ -949,16 +951,19 @@
             return;
           }
 
+          var signEmail=idVal.indexOf('@')!==-1?idVal:document.getElementById('login-email').value.trim();
+          var signPhone=idVal.indexOf('@')===-1?idVal:document.getElementById('login-phone').value.trim();
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(signEmail)||signPhone.replace(/\D/g,'').length<10){fb.className='form-feedback is-error';fb.textContent='Enter a valid email and mobile number so we can send your quotation.';return;}
           var sessionUser = {
             name: idVal.indexOf('@') !== -1 ? idVal.split('@')[0] : 'Client',
-            phone: idVal.indexOf('@') === -1 ? idVal : '',
-            email: idVal.indexOf('@') !== -1 ? idVal : '',
+            phone: signPhone,
+            email: signEmail,
             contact: idVal,
             refId: 'SL-' + String(Date.now()).slice(-6)
           };
           saveSession(sessionUser);
           if (window.SpaceLadderLead) {
-            window.SpaceLadderLead.dispatch({
+            var delivery = window.SpaceLadderLead.dispatch({
               subject: 'Space & Ladder Client Plan (' + sessionUser.refId + ')',
               refId: sessionUser.refId,
               name: sessionUser.name,
@@ -967,6 +972,7 @@
             }, true);
           }
           renderAuthState();
+          if(delivery){var status=document.getElementById('portalQuoteStatus');if(status)status.textContent='Preparing your quotation PDF…';delivery.emailPromise.then(function(q){window.SpaceLadderLead.showQuoteResult(status,q||{});});}
         });
       }
 
@@ -1008,7 +1014,7 @@
           };
           saveSession(newUser);
           if (window.SpaceLadderLead) {
-            window.SpaceLadderLead.dispatch({
+            var delivery = window.SpaceLadderLead.dispatch({
               subject: 'New Space & Ladder Client Account & Plan (' + newUser.refId + ')',
               refId: newUser.refId,
               name: nameVal,
@@ -1018,6 +1024,7 @@
             }, true);
           }
           renderAuthState();
+          if(delivery){var status=document.getElementById('portalQuoteStatus');if(status)status.textContent='Preparing your quotation PDF…';delivery.emailPromise.then(function(q){window.SpaceLadderLead.showQuoteResult(status,q||{});});}
         });
       }
     }
