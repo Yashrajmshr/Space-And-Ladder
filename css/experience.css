@@ -172,3 +172,10 @@ html[data-sl-theme=dark] .sl-theme.sl-theme-icon:hover,body.sl-home .nav:not(.na
 .sl-theme.sl-theme-icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:768px){.sl-theme.sl-theme-icon{flex-basis:40px;width:40px;height:44px}.sl-theme-icon svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.sl-theme.sl-theme-icon{transition:none}}
+
+/* Keep brand mark legible across dark navigation, hero and the mobile drawer. */
+html[data-sl-theme=dark] body .nav .nav__logo-img,
+html[data-sl-theme=dark] body.sl-home .nav.sl-drawer-open .nav__logo-img{
+  filter:brightness(0) invert(1)!important;
+}
+html[data-sl-theme=dark] body .nav :is(.nav__logo-name,.nav__logo-tagline){color:#f7f4ee!important}
