@@ -249,3 +249,12 @@
 .collection-hero__text .collection-configure .btn:focus-visible{outline:2px solid white;outline-offset:4px}
 .collection-configure .btn--primary:focus-visible{outline:2px solid #8d4936;outline-offset:4px}
 @media(max-width:480px){.collection-configure{margin-top:18px}.collection-configure .btn{padding:11px 18px;min-height:44px;font-size:.82rem}}
+
+/* Homepage cinematic film slideshow: only the footage dissolves. */
+#home.film-hero .hero__film-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#home.film-hero .hero__film-slideshow .hero__film-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;z-index:0;transition:opacity .75s ease-in-out!important}
+#home.film-hero .hero__film-slideshow .hero__film-slide.is-active{opacity:1;z-index:1}
+#home.film-hero .hero__film-slideshow .hero__film-slide.is-incoming{opacity:1;z-index:2}
+#home.film-hero .hero__overlay{z-index:1;pointer-events:none}
+#home.film-hero .hero__inner{z-index:2}
+@media(prefers-reduced-motion:reduce){#home.film-hero .hero__film-slideshow{display:none}#home.film-hero .hero__film-slideshow .hero__film-slide{transition:none!important}}
