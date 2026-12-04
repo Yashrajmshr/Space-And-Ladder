@@ -21,3 +21,10 @@
 @media(max-width:600px){.gallery-chapter .gallery-expanded.sl-design-rail,.sl-video-rail{grid-auto-columns:85%;gap:14px}}
 @media(prefers-reduced-motion:no-preference){.sl-design-rail .portfolio-card.sl-rail-enter,.sl-video-card.sl-rail-enter{animation:slRailEnter .65s cubic-bezier(.2,.7,.2,1) both}@keyframes slRailEnter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}}
 @media(prefers-reduced-motion:reduce){.sl-design-rail,.sl-video-rail{scroll-behavior:auto!important}.sl-design-rail .portfolio-card img{transition:none}}
+
+/* Native video gallery, no social embeds. */
+.sl-video-rail .sl-video-card{padding:0;overflow:hidden;border-radius:14px}
+.sl-video-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#171513;max-height:540px}
+.sl-video-card h3{font-size:1.08rem;margin:12px 14px 14px;color:var(--ink,#292620)}
+@media(min-width:1001px){.sl-video-rail{grid-auto-columns:calc((100% - 60px)/4)}}
+@media(max-width:600px){.sl-video-rail{grid-auto-columns:72%}}
