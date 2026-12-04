@@ -32,45 +32,59 @@
       layouts: [
         {
           id: 'l-shaped',
-          name: 'L-Shaped Kitchen',
+          name: 'L Shaped Kitchen',
           tag: '2 Walls',
           img: 'images/kitchen-lshape.jpg',
-          desc: 'Two perpendicular counters keep cooking and sink prep compact while opening floor space.'
+          desc: 'Counters along two walls, ideal for everyday cooking and efficient storage.'
         },
         {
           id: 'u-shaped',
-          name: 'U-Shaped Kitchen',
+          name: 'U Shaped Kitchen',
           tag: '3 Walls',
           img: 'images/kitchen-ushape.jpg',
-          desc: 'Continuous three-wall counter layout providing maximum prep surface and corner storage.'
+          desc: 'Counters on three sides for extra worktop and storage space.'
+        },
+        {
+          id: 'peninsular',
+          name: 'G Shaped Kitchen',
+          tag: 'Attached Counter',
+          img: 'images/kitchen-gshape.svg',
+          desc: 'A U-shaped kitchen with an attached fourth counter for extra worktop or seating.'
         },
         {
           id: 'straight',
-          name: 'Straight Kitchen',
+          name: 'In-Line Kitchen',
           tag: 'Single Wall',
           img: 'images/kitchen-straight.jpg',
-          desc: 'Linear single-wall cabinetry and counter built for compact apartments and studio layouts.'
+          desc: 'A compact single-wall arrangement for flats and smaller homes.'
         },
         {
           id: 'parallel',
           name: 'Parallel Kitchen',
-          tag: 'Galley',
+          tag: 'Two Counters',
           img: 'images/kitchen-parallel.jpg',
-          desc: 'Two facing counters separating wet washing from dry cooking zones in narrow rooms.'
+          desc: 'Two facing counters that separate cooking, washing and preparation areas.'
         },
         {
           id: 'island',
           name: 'Island Kitchen',
-          tag: 'Open Plan',
+          tag: 'Centre Island',
           img: 'images/kitchen-island.jpg',
-          desc: 'Perimeter storage paired with a central prep and breakfast counter.'
+          desc: 'An open kitchen with a separate centre counter for preparation or seating.'
         },
         {
-          id: 'peninsular',
-          name: 'Peninsular Kitchen',
-          tag: 'G-Shaped Bar',
-          img: 'images/hero-interior.jpg',
-          desc: 'Connected breakfast counter extending from the main cabinetry for seating and extra prep area.'
+          id: 'italian',
+          name: 'Italian Kitchen',
+          tag: 'Design Style',
+          img: 'images/kitchen-card.jpg',
+          desc: 'Italian-inspired styling with clean lines, refined finishes and elegant details.'
+        },
+        {
+          id: 'german',
+          name: 'German Kitchen',
+          tag: 'Design Style',
+          img: 'images/kitchen-straight.jpg',
+          desc: 'German-inspired styling focused on practical storage, clean lines and precise organisation.'
         }
       ],
       sizes: [
