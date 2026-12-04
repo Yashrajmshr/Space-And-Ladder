@@ -1,14 +1,1 @@
-(function(){'use strict';
-var video=document.getElementById('heroFilm'),button=document.getElementById('filmToggle');
-if(!video||!button)return;
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),failed=false;
-function sync(){button.textContent=video.paused?'Play video':'Pause video';}
-function fail(){failed=true;video.hidden=true;button.hidden=true;}
-function play(){if(failed)return;video.hidden=false;if(!video.getAttribute('src'))video.src=video.dataset.src;video.play().then(function(){if(!failed){button.hidden=false;sync();}}).catch(function(){if(!failed){button.hidden=false;sync();}});}
-video.addEventListener('error',fail);
-video.addEventListener('play',sync);
-video.addEventListener('pause',sync);
-button.addEventListener('click',function(){if(video.paused)play();else video.pause();});
-if(!reduced.matches)play();else{button.hidden=false;sync();}
-if(reduced.addEventListener)reduced.addEventListener('change',function(e){if(e.matches)video.pause();});
-})();
+(function(){'use strict';var v=document.getElementById('heroFilm');if(!v)return;var mq=window.matchMedia('(prefers-reduced-motion: reduce)'),visible=true,failed=false;function update(){if(failed||mq.matches||!visible||document.hidden){v.pause();return;}if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(function(){});}v.addEventListener('error',function(){failed=true;v.hidden=true;});if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;update();},{threshold:.1}).observe(v);if(mq.addEventListener)mq.addEventListener('change',update);document.addEventListener('visibilitychange',update);update();})();
