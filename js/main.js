@@ -424,7 +424,8 @@
       if (!plan || !plan.length) return '';
       return plan.map(function (p, i) {
         var addons = p.addons && p.addons.length ? ' | Add-ons: ' + p.addons.join(', ') : '';
-        return (i + 1) + '. ' + p.categoryName + ' (' + p.layoutName + ', ' + p.sizeLabel + ', ' + p.tierLabel + ', ' + p.finishName + addons + ')';
+        var e=p.estimate,estimate=e&&Number.isFinite(e.low)&&Number.isFinite(e.high)?' | Planning estimate: ₹'+e.low.toLocaleString('en-IN')+' – ₹'+e.high.toLocaleString('en-IN')+' ('+e.areaSqFt+' sq. ft.)':'';
+        return (i + 1) + '. ' + p.categoryName + ' (' + p.layoutName + ', ' + p.sizeLabel + ', ' + p.tierLabel + ', ' + p.finishName + addons + estimate + ')';
       }).join('\n');
     } catch (e) {
       return '';
