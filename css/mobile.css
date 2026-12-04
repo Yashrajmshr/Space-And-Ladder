@@ -188,3 +188,14 @@
   body.sl-mobile-menu-open .sl-whatsapp{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mobile-menu,.nav__menu-btn span,.sl-theme-icon{transition:none!important}}
+
+/* Respect the display cutout in edge-to-edge mobile viewports. */
+@media screen and (max-width:768px){
+  :root{--nav-height:calc(66px + env(safe-area-inset-top,0px))}
+  .nav__inner{padding-top:env(safe-area-inset-top,0px)}
+  html{scroll-padding-top:calc(var(--nav-height) + 16px)}
+}
+@media screen and (max-width:768px) and (max-height:450px) and (orientation:landscape){
+  body.sl-home #home.film-hero{min-height:550px}
+  .mobile-menu{max-height:calc(100dvh - var(--nav-height))}
+}
