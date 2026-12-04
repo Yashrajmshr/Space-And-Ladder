@@ -544,6 +544,11 @@
   }
   function showQuoteResult(container,result){
     if(!container)return;
+    // The shared feedback style is hidden until a status class is set.
+    container.classList.add('form-feedback');
+    container.classList.toggle('is-success',!!result.blob);
+    container.classList.toggle('is-error',!result.blob);
+    container.hidden=false;
     if(container.dataset.quoteUrl){URL.revokeObjectURL(container.dataset.quoteUrl);delete container.dataset.quoteUrl;}
     container.replaceChildren();
     var msg=document.createElement('p');
@@ -556,9 +561,10 @@
     var link=document.createElement('a');link.className='btn btn--outline btn--sm';link.style.margin='8px 8px 8px 0';link.textContent='Download quotation PDF';link.href=URL.createObjectURL(result.blob);container.dataset.quoteUrl=link.href;link.download=fileName;container.appendChild(link);
     if(file&&navigator.share&&navigator.canShare){
       var shareData={files:[file]};
-      if(navigator.canShare(shareData)){
+      var canShareFile=false;try{canShareFile=navigator.canShare(shareData);}catch(e){}
+      if(canShareFile){
         var share=document.createElement('button');share.type='button';share.className='btn btn--primary btn--sm';share.style.margin='8px 8px 8px 0';share.textContent='Share PDF on WhatsApp';
-        share.addEventListener('click',function(){navigator.share(shareData).catch(function(e){if(e.name!=='AbortError')msg.textContent='File sharing unavailable. Download the PDF and attach it in the WhatsApp chat.';});});
+        share.addEventListener('click',function(){try{Promise.resolve(navigator.share(shareData)).catch(function(e){if(e.name!=='AbortError')msg.textContent='File sharing unavailable. Download the PDF and attach it in the WhatsApp chat.';});}catch(e){msg.textContent='File sharing unavailable. Download the PDF and attach it in the WhatsApp chat.';}});
         container.insertBefore(share,chat);
       }
     }
