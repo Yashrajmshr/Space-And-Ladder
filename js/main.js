@@ -484,7 +484,33 @@
     });
   }
 
+  function savedRooms() {
+    try { var list=JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY)||'[]');return Array.isArray(list)?list.slice(0,4):[]; } catch(e){return [];}
+  }
+  function requestQuotation(payload) {
+    var meta=document.querySelector('meta[name="quotation-api"]');
+    var endpoint=meta&&meta.content?meta.content:'/api/quotation';
+    if(window.location.protocol==='file:')return Promise.resolve({emailAccepted:false});
+    var body={name:payload.name,phone:payload.phone,email:payload.email,city:payload.city,category:payload.category,tier:payload.tier,rooms:savedRooms()};
+    return fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+      .then(function(res){if(!res.ok)throw Error('Quotation unavailable');return res.json();})
+      .then(function(q){return q&&typeof q.pdf==='string'&&typeof q.reference==='string'?q:{emailAccepted:false};})
+      .catch(function(){return {emailAccepted:false};});
+  }
+  function showQuoteResult(container,result) {
+    if(!container)return;
+    container.textContent='';
+    var msg=document.createElement('p');
+    msg.textContent=result.emailAccepted?'Quotation accepted for email delivery. Please check your inbox and spam folder.':result.pdf?'Email delivery is unavailable. You can download your quotation below.':'Automatic quotation email is currently unavailable. Please contact our team on WhatsApp.';
+    container.appendChild(msg);
+    if(result.pdf){
+      var link=document.createElement('a');
+      link.className='btn btn--outline btn--sm';link.style.marginTop='10px';link.textContent='Download quotation PDF';
+      try{var bytes=Uint8Array.from(atob(result.pdf),function(c){return c.charCodeAt(0);});link.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));link.download=result.reference.replace(/[^a-zA-Z0-9-]/g,'')+'.pdf';container.appendChild(link);}catch(e){}
+    }
+  }
   window.SpaceLadderLead = {
+    showQuoteResult:showQuoteResult,
     getSavedPlanText: getSavedPlanText,
     buildWhatsAppUrl: buildWhatsAppUrl,
     dispatch: function (payload, openWhatsAppTab) {
@@ -493,7 +519,11 @@
         fullPayload.configuredRooms = getSavedPlanText();
       }
       var waUrl = buildWhatsAppUrl(fullPayload);
-      var emailPromise = sendLeadEmail(fullPayload);
+      var emailPromise = fullPayload.email ? requestQuotation(fullPayload).then(function(q){
+        // Preserve the existing business enquiry if the quotation service or mail provider is unavailable.
+        if(!q.emailAccepted)return sendLeadEmail(fullPayload).then(function(){return q;});
+        return q;
+      }) : sendLeadEmail(fullPayload).then(function(){return {emailAccepted:false};});
       if (openWhatsAppTab) {
         try {
           window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -512,6 +542,7 @@
 
       var nameInput = form.querySelector('[name="name"]');
       var phoneInput = form.querySelector('[name="phone"]');
+      var emailInput = form.querySelector('[name="email"]');
       var cityInput = form.querySelector('[name="city"]');
       var serviceInput = form.querySelector('[name="service"]');
       var tierInput = form.querySelector('[name="tier"]');
@@ -519,6 +550,7 @@
 
       var name = nameInput ? nameInput.value.trim() : '';
       var rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+      var email=emailInput?emailInput.value.trim():'';
       var city = cityInput ? cityInput.value.trim() : '';
       var service = serviceInput ? serviceInput.value : '';
       var tier = tierInput ? tierInput.value : '';
@@ -547,6 +579,10 @@
         return;
       }
 
+      if(emailInput&&(!email||!emailInput.validity.valid)){
+        if(feedback){feedback.className='form-feedback is-error';feedback.textContent='Enter a valid email address to receive your quotation.';}
+        emailInput.focus();return;
+      }
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalBtnText = submitBtn ? submitBtn.textContent : 'Submit';
       if (submitBtn) {
@@ -558,6 +594,7 @@
         subject: 'Space & Ladder Inquiry from ' + name,
         name: name,
         phone: phoneInput.value.trim(),
+        email: email,
         city: city,
         category: service ? service.replace('-', ' ') : '',
         tier: tier,
@@ -575,7 +612,7 @@
         var msgSpan = document.createElement('span');
         msgSpan.textContent = 'Thank you, ' + name + '. Your consultation details' +
           (summaryParts.length ? ' (' + summaryParts.join(', ') + ')' : '') +
-          ' have been prepared for Spaceandladder@gmail.com and WhatsApp. ';
+          ' are ready. Open WhatsApp to send your enquiry; preparing your email quotation. ';
         feedback.appendChild(msgSpan);
 
         var waLink = document.createElement('a');
@@ -587,14 +624,10 @@
         feedback.appendChild(waLink);
       }
 
-      form.reset();
-
-      setTimeout(function () {
-        if (submitBtn) {
-          submitBtn.textContent = originalBtnText;
-          submitBtn.disabled = false;
-        }
-      }, 4000);
+      var quoteStatus=document.createElement('div');quoteStatus.setAttribute('role','status');
+      if(feedback)feedback.appendChild(quoteStatus);
+      result.emailPromise.then(function(q){showQuoteResult(quoteStatus,q||{});if(q&&q.emailAccepted)form.reset();}).finally(function(){if(submitBtn){submitBtn.textContent=originalBtnText;submitBtn.disabled=false;}});
+      /* Leave the form filled when delivery fails so the customer can retry. */
     });
   });
 
