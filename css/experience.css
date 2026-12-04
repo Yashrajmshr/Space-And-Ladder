@@ -57,3 +57,13 @@ html[data-sl-theme=dark] .sl-room-preview{background:#302d27;color:#f7f4ee}html[
 @media(max-width:1190px){.sl-nav-trigger,.sl-megamenu{display:none!important}}
 @media(max-width:700px){.sl-editorial__grid{grid-template-columns:1fr}.sl-materials{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-whatsapp{right:12px;bottom:12px;padding:10px}.sl-theme{font-size:.7rem;padding:6px}}
 @media(prefers-reduced-motion:reduce){body.sl-home .nav{transition:none}}
+
+/* Keep the brand and controls legible across the optional dark palette. */
+@media(max-width:1390px){.sl-nav-trigger,.sl-megamenu{display:none!important}}
+html[data-sl-theme=dark] :is(.btn--primary,.btn--accent){color:#fff;background:#76503c}
+html[data-sl-theme=dark] .btn--white{background:#f7f4ee;color:#242320}
+html[data-sl-theme=dark] .btn--outline-white{color:#fff}
+html[data-sl-theme=dark] :is(.collection-hero,.closing-hero,.project-film) :is(h1,h2,h3){color:#fff}
+html[data-sl-theme=dark] .sl-room-preview .sl-caption{color:#e1d8cc}
+html[data-sl-theme=dark] .sl-compare th,html[data-sl-theme=dark] .sl-compare td{border-color:#665c4f}
+html[data-sl-theme=dark] .sl-megamenu a{color:#f7f4ee}
