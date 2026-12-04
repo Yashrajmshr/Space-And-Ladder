@@ -7,6 +7,10 @@
 
   var STORAGE_KEY = 'sl_project_plan_v1';
   var USER_KEY = 'sl_client_session_v1';
+  // User-supplied budget rates in INR per square foot, shared across categories.
+  var ESTIMATE_RATES = {basic:[2000,2450],premium:[2350,2750],luxury:[2650,3050]};
+  function money(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+  function estimateRange(e){return e && Number.isFinite(e.low) && Number.isFinite(e.high) ? money(e.low)+' – '+money(e.high) : 'Enter furniture area';}
   var CUSTOM_SIZE = { id: 'custom', label: 'Custom', desc: 'Enter room length and width' };
 
   var FINISHES = [
@@ -408,6 +412,7 @@
         : cat.layouts[0].id,
       size: cat.sizes[1] ? cat.sizes[1].id : cat.sizes[0].id,
       dimensions: {},
+      estimateArea: null,
       tier: (params.get('tier') && cat.tiers[params.get('tier')]) ? params.get('tier') : 'premium',
       finish: FINISHES.some(function(f){return f.id===params.get('finish');}) ? params.get('finish') : FINISHES[0].id,
       addons: []
@@ -456,6 +461,31 @@
         }).join('') + '</div><p id="customDimensionError" class="custom-size__error" role="alert"></p>';
     }
 
+    // Room floor area is only a suggested planning figure, never a verified furniture measurement.
+    function suggestedArea() {
+      if(state.size===CUSTOM_SIZE.id){var d=getCustomDimensions();return d?d.areaSqFt:null;}
+      if(state.category==='kitchen')return {compact:48,standard:80,spacious:120}[state.size]||null;
+      return null;
+    }
+    function getEstimate() {
+      var raw=state.estimateArea===null?suggestedArea():state.estimateArea;
+      var area=raw===null||String(raw).trim()===''?null:Number(raw);
+      if(!Number.isFinite(area)||area<=0||area>100000)return null;
+      var rate=ESTIMATE_RATES[state.tier];
+      return {areaSqFt:area,rateLow:rate[0],rateHigh:rate[1],low:Math.round(area*rate[0]),high:Math.round(area*rate[1]),basis:state.estimateArea===null?'room area suggestion':'customer-entered furniture area',currency:'INR'};
+    }
+    function estimateAreaValue(){
+      var a=state.estimateArea===null?suggestedArea():state.estimateArea;
+      return a!==null&&a!==''&&Number.isFinite(Number(a))?String(Math.round(Number(a)*10000)/10000):'';
+    }
+    function updateEstimate(){
+      var e=getEstimate(),rate=ESTIMATE_RATES[state.tier];
+      app.querySelector('#estimateRate').textContent=money(rate[0])+' – '+money(rate[1])+' / sq. ft.';
+      app.querySelector('#estimateTotal').textContent=estimateRange(e);
+      app.querySelector('#estimateSide').textContent=e?estimateRange(e):'Area needed';
+      app.querySelector('#estimateAreaUsed').textContent=e?e.areaSqFt.toLocaleString('en-IN',{maximumFractionDigits:4})+' sq. ft. × selected package rate':'Enter a positive furniture area to calculate your budget.';
+      app.querySelector('#estimateBasis').textContent=state.estimateArea===null&&suggestedArea()!==null?'Pre-filled from your room size for planning only. Edit to enter the actual furniture area.':'Enter the total furniture area to be charged, not the full room floor area.';
+    }
     function getSelectionRecord() {
       var c = CATEGORY_DATA[state.category];
       var l = c.layouts.find(function (x) { return x.id === state.layout; }) || c.layouts[0];
@@ -478,6 +508,9 @@
         addons: addonNames
       };
       if (dimensions) record.customDimensions = dimensions;
+      record.finishName = 'To be finalised';
+      record.addons = [];
+      var estimate=getEstimate(); if(estimate) record.estimate=estimate;
       try { if(state.category==='vanities' && app.dataset.previewDetails) record.previewDetails=JSON.parse(app.dataset.previewDetails); } catch(e) {}
       return record;
     }
@@ -550,26 +583,10 @@
         '</button>';
       }).join('');
 
-      var finishesHtml = FINISHES.map(function (fn) {
-        var sel = fn.id === state.finish;
-        return '<button type="button" class="finish-btn' + (sel ? ' is-selected' : '') + '" data-pick-finish="' + fn.id + '">' +
-          '<span class="finish-swatch" style="background:' + fn.hex + ';"></span>' +
-          '<span>' + fn.name + '</span>' +
-        '</button>';
-      }).join('');
-
-      var addonsHtml = c.addons.map(function (ad) {
-        var sel = state.addons.indexOf(ad.id) !== -1;
-        return '<label class="addon-item' + (sel ? ' is-selected' : '') + '">' +
-          '<input type="checkbox" data-pick-addon="' + ad.id + '"' + (sel ? ' checked' : '') + '>' +
-          '<div><strong>' + ad.name + '</strong><span>' + ad.desc + '</span></div>' +
-        '</label>';
-      }).join('');
-
       var rec = getSelectionRecord();
       var savedListHtml = plan.length ? plan.map(function (p, i) {
         return '<div class="saved-item">' +
-          '<div><strong>' + p.categoryName + ': ' + p.layoutName + '</strong><span>' + p.tierLabel + ' | ' + p.finishName + '</span>' +
+          '<div><strong>' + p.categoryName + ': ' + p.layoutName + '</strong><span>' + p.tierLabel + (p.estimate?' | '+estimateRange(p.estimate):'') + '</span>' +
           (p.customDimensions ? '<span>' + customSizeLabel(p.customDimensions) + '</span>' : '') + '</div>' +
           '<button type="button" class="saved-item__remove" data-remove-idx="' + i + '">Remove</button>' +
         '</div>';
@@ -612,16 +629,14 @@
                 '<div class="tier-picker">' + tiersHtml + '</div>' +
               '</section>' +
 
-              '<section class="config-panel config-panel-enter">' +
-                '<div class="config-panel__head"><h2>Step 4: Choose Colours &amp; Extra Fittings</h2><span class="config-panel__hint">Confirm the final colour with physical samples</span></div>' +
-                '<div style="margin-bottom:18px;">' +
-                  '<span class="configurator__label">Cabinet door colour</span><p class="sl-caption">Preview tones are illustrative; material and finish availability depends on your approved tier and samples.</p>' +
-                  '<div class="finish-grid">' + finishesHtml + '</div>' +
-                '</div>' +
-                '<div>' +
-                  '<span class="configurator__label">Optional Fittings &amp; Accessories</span>' +
-                  '<div class="addon-grid">' + addonsHtml + '</div>' +
-                '</div>' +
+              '<section class="config-panel config-panel-enter estimate-panel">' +
+                '<div class="config-panel__head"><h2>Step 4: Your Budget Estimate</h2><span class="config-panel__hint">Approximate pricing</span></div>' +
+                '<div class="estimate-rate"><span>Selected package · ' + rec.tierLabel + '</span><strong id="estimateRate"></strong></div>' +
+                '<div class="form-group estimate-area"><label for="estimateArea">Estimated furniture area (sq. ft.)</label>' +
+                '<input type="number" id="estimateArea" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="Enter area in sq. ft." value="' + estimateAreaValue() + '" aria-describedby="estimateBasis">' +
+                '<p class="sl-caption" id="estimateBasis"></p></div>' +
+                '<div class="estimate-result" role="status" aria-live="polite"><span>Estimated price range</span><strong id="estimateTotal"></strong><p id="estimateAreaUsed"></p></div>' +
+                '<p class="estimate-note">Planning estimate only, not a final quotation. Actual furniture measurements, layout, materials, fittings, installation charges and applicable taxes will be confirmed by our team.</p>' +
               '</section>' +
             '</div>' +
 
@@ -633,8 +648,7 @@
                 '<li><span class="spec-list__key">' + (state.size === CUSTOM_SIZE.id ? 'Room Size' : 'Size Band') +
                 '</span><span class="spec-list__val" id="activeSizeLabel">' + rec.sizeLabel + '</span></li>' +
                 '<li><span class="spec-list__key">Finish Package</span><span class="spec-list__val">' + rec.tierLabel + '</span></li>' +
-                '<li><span class="spec-list__key">Colour Tone</span><span class="spec-list__val">' + rec.finishName + '</span></li>' +
-                '<li><span class="spec-list__key">Add-Ons</span><span class="spec-list__val">' + (rec.addons.length ? rec.addons.join(', ') : 'None selected') + '</span></li>' +
+                '<li><span class="spec-list__key">Budget Estimate</span><span class="spec-list__val" id="estimateSide"></span></li>' +
               '</ul>' +
               '<div class="config-sidebar__actions">' +
                 '<button type="button" class="btn btn--primary btn--full" id="saveRoomBtn">Save ' + c.short + ' &amp; Configure ' + nextCat.short + '</button>' +
@@ -649,6 +663,7 @@
           '</div>' +
         '</div>';
 
+      updateEstimate();
       bindConfiguratorEvents();
       if (window.SpaceLadderExperience) window.SpaceLadderExperience.mount(app, function(){
         return {record:getSelectionRecord(),layout:state.layout,size:state.size,hex:(FINISHES.find(function(f){return f.id===state.finish;})||FINISHES[0]).hex,valid:state.size!==CUSTOM_SIZE.id||!!getCustomDimensions()};
@@ -664,6 +679,7 @@
           state.layout = nc.layouts[0].id;
           state.size = nc.sizes[1] ? nc.sizes[1].id : nc.sizes[0].id;
           state.dimensions = {};
+          state.estimateArea = null;
           state.addons = [];
           renderConfigurator();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -680,6 +696,7 @@
       app.querySelectorAll('[data-pick-size]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.size = btn.getAttribute('data-pick-size');
+          state.estimateArea = null;
           renderConfigurator();
           app.querySelector('[data-pick-size="' + state.size + '"]').focus();
         });
@@ -690,6 +707,8 @@
           state.dimensions[input.getAttribute('data-dimension')] = input.validity.badInput ? 'invalid' : input.value;
           app.querySelector('#activeSizeLabel').textContent = customSizeLabel(getCustomDimensions());
           app.querySelector('#customDimensionError').textContent = '';
+          if(state.estimateArea===null)app.querySelector('#estimateArea').value=estimateAreaValue();
+          updateEstimate();
         });
       });
 
@@ -700,23 +719,9 @@
         });
       });
 
-      app.querySelectorAll('[data-pick-finish]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.finish = btn.getAttribute('data-pick-finish');
-          renderConfigurator();
-        });
-      });
-
-      app.querySelectorAll('[data-pick-addon]').forEach(function (chk) {
-        chk.addEventListener('change', function () {
-          var aid = chk.getAttribute('data-pick-addon');
-          if (chk.checked && state.addons.indexOf(aid) === -1) {
-            state.addons.push(aid);
-          } else {
-            state.addons = state.addons.filter(function (x) { return x !== aid; });
-          }
-          renderConfigurator();
-        });
+      app.querySelector('#estimateArea').addEventListener('input',function(){
+        state.estimateArea=this.validity.badInput?'':this.value;
+        updateEstimate();
       });
 
       app.querySelectorAll('[data-remove-idx]').forEach(function (btn) {
@@ -740,6 +745,7 @@
           state.layout = nc.layouts[0].id;
           state.size = nc.sizes[1] ? nc.sizes[1].id : nc.sizes[0].id;
           state.dimensions = {};
+          state.estimateArea = null;
           state.addons = [];
           renderConfigurator();
           var msg = document.getElementById('configSaveMsg');
@@ -790,7 +796,8 @@
             '<strong>' + p.categoryName + ' (' + p.layoutName + ')</strong>' +
             '<span class="plan-review-item__tier">' + p.tierLabel + '</span>' +
           '</div>' +
-          '<p>Size: ' + p.sizeLabel + ' | Tone: ' + p.finishName + '</p>' +
+          '<p>Size: ' + p.sizeLabel + '</p>' +
+          (p.estimate ? '<p>Planning estimate: ' + estimateRange(p.estimate) + ' (' + Number(p.estimate.areaSqFt).toLocaleString('en-IN') + ' sq. ft.)</p>' : '') +
           (p.addons && p.addons.length ? '<p>Add-ons: ' + p.addons.join(', ') + '</p>' : '') +
           '<div style="margin-top:8px;display:flex;gap:14px;">' +
             '<a href="' + (CATEGORY_DATA[p.categoryId] ? CATEGORY_DATA[p.categoryId].page : 'configurator.html') + '" style="font-size:0.78rem;font-weight:700;color:var(--accent);">Edit Design</a>' +
