@@ -13,6 +13,8 @@ if(nav&&links){
  trigger.addEventListener('click',function(){open(menu.hidden);});document.addEventListener('click',function(e){if(!nav.contains(e.target))open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});window.addEventListener('resize',function(){if(innerWidth<=1390)open(false);});
 }
 if(actions){
+ var studio=document.createElement('a');studio.href='studio.html';studio.className='sl-studio-nav';studio.textContent='Design studio';studio.setAttribute('aria-label','Open design studio');actions.prepend(studio);
+ var mobile=document.querySelector('.mobile-menu');if(mobile){var ml=document.createElement('a');ml.href='studio.html';ml.textContent='Design studio';mobile.insertBefore(ml,mobile.querySelector('.mobile-menu__contact'));}
  var theme=document.createElement('button');theme.className='sl-theme';theme.type='button';theme.setAttribute('aria-label','Switch color theme');actions.prepend(theme);
  function setTheme(dark){document.documentElement.dataset.slTheme=dark?'dark':'light';theme.textContent=dark?'Light':'Dark';theme.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('sl_theme',dark?'dark':'light');}catch(e){}}
  var dark=false;try{dark=localStorage.getItem('sl_theme')==='dark';}catch(e){}setTheme(dark);theme.addEventListener('click',function(){setTheme(document.documentElement.dataset.slTheme!=='dark');});
@@ -27,7 +29,18 @@ if(!reduce.matches){
  if(intro)intro.classList.add('sl-soft-reveal');
  document.querySelectorAll('.gallery-expanded__image img,.sl-megamenu img').forEach(function(img){if(!img.complete)img.addEventListener('load',function(){if(!reduce.matches)img.classList.add('sl-image-loaded');},{once:true});});
 }
-var films=document.querySelectorAll('.project-film');
+var favKey='sl_favourites_v1';
+ function favourites(){try{var list=JSON.parse(localStorage.getItem(favKey)||'[]');return Array.isArray(list)?list:[];}catch(e){return [];}}
+ document.querySelectorAll('.gallery-expanded__image').forEach(function(a){
+ var img=a.querySelector('img'),card=a.closest('figure');if(!img||!card)return;
+ var src=img.getAttribute('src'),title=img.getAttribute('alt')||'Design reference';
+ var b=document.createElement('button');b.type='button';b.className='sl-favourite';b.setAttribute('aria-label','Save '+title+' to your catalogue');
+ function refresh(){var yes=favourites().some(function(x){return x.src===src;});b.textContent=yes?'Saved ✓':'Save +';b.setAttribute('aria-pressed',String(yes));}
+ b.onclick=function(){var items=favourites(),idx=items.findIndex(function(x){return x.src===src;});if(idx>=0)items.splice(idx,1);else items.push({src:src,title:title,category:document.title.split('|')[0].trim()});try{localStorage.setItem(favKey,JSON.stringify(items));refresh();}catch(e){b.textContent='Unable to save';}};
+ refresh();card.append(b);
+ });
+ var footer=document.querySelector('.footer__bottom-links');if(footer){var link=document.createElement('a');link.href='studio.html#catalogue';link.textContent='My design catalogue';footer.prepend(link);}
+ var films=document.querySelectorAll('.project-film');
 if(films.length&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){
  var dialog=document.createElement('dialog');dialog.className='sl-film-dialog';dialog.setAttribute('aria-label','Design film');var movie=document.createElement('video');movie.controls=true;movie.playsInline=true;movie.muted=true;var close=document.createElement('button');close.type='button';close.textContent='Close film';var fallback=document.createElement('p');fallback.style.color='white';dialog.append(movie,fallback,close);document.body.append(dialog);var origin=null;
  close.onclick=function(){dialog.close();};dialog.addEventListener('close',function(){movie.pause();movie.removeAttribute('src');movie.load();if(origin)origin.focus();});
