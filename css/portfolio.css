@@ -65,3 +65,22 @@
 .collection-film .collection-motion.is-paused video{animation-play-state:paused}
 @media(max-width:650px){.collection-film h2{max-width:85%}.collection-film .collection-motion__caption{bottom:66px}.collection-film>.container>.portfolio-note{bottom:38px;max-width:60%}.collection-film .collection-motion__toggle{bottom:23px}}
 @media(prefers-reduced-motion:reduce){.collection-film .collection-motion video,.collection-film .collection-motion__poster{animation:none!important;transition:none!important}.collection-film .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Homepage-only scroll-driven film */
+.home-film-track{position:relative;background:#211f1b}
+.home-film-track .film-hero{min-height:100vh;min-height:100svh;height:100vh;height:100svh;overflow:hidden;position:relative;padding-bottom:95px}
+.home-film-track.is-scrubbing{height:230vh;height:230svh}
+.home-film-track.is-scrubbing .film-hero{position:sticky;top:0}
+.home-film-track .film-hero video{opacity:0;transition:opacity .35s ease;pointer-events:none}
+.home-film-track.has-frame .film-hero video{opacity:1}
+.home-film-track .hero__content{animation:none}
+.home-film-track .hero__bg{animation:none;transform:none}
+.home-film-track .home-film-hint{position:absolute;bottom:25px;left:32px;z-index:4;color:#fff;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
+.home-film-track .home-film-hint[hidden],.home-film-track #filmToggle[hidden]{display:none}
+.home-film-track #filmToggle{background:transparent;border:0;text-shadow:0 1px 6px #000}
+.home-film-track #filmToggle:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.home-film-track .home-film-progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ffffff30;z-index:4;pointer-events:none}
+.home-film-track .home-film-progress:after{content:"";display:block;height:100%;background:#fff;transform:scaleX(var(--film-progress,0));transform-origin:left}
+.home-film-track:not(.is-scrubbing) .home-film-progress{display:none}
+@media(max-width:650px){.home-film-track.is-scrubbing{height:190vh;height:190svh}.home-film-track .home-film-hint{left:22px;font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.home-film-track.is-scrubbing{height:auto}.home-film-track.is-scrubbing .film-hero{position:relative}.home-film-track .home-film-progress,.home-film-track .home-film-hint{display:none}.home-film-track .film-hero video{transition:none}}
