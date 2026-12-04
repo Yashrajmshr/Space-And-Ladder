@@ -852,7 +852,7 @@
             '<h3>Signed In: ' + user.name + '</h3>' +
             '<p>Reference ID: ' + user.refId + ' | ' + plan.length + ' configured unit(s) linked to ' + user.contact + '.</p>' +
           '</div>' +
-          '<p style="font-size:0.9rem;margin-bottom:18px;">Your Space &amp; Ladder project configuration has been prepared for Spaceandladder@gmail.com and WhatsApp. Send your saved room plan directly below or call us with your Reference ID.</p>' +
+          '<p style="font-size:0.9rem;margin-bottom:18px;">Your saved room plan is ready. Generate your estimated quotation PDF and share it with Space &amp; Ladder on WhatsApp.</p>' +
           '<div class="direct-contact-strip" style="margin-top:0;margin-bottom:20px;">' +
             '<div class="direct-contact-strip__title">Direct Consultation Desk</div>' +
             '<div class="direct-contact-strip__links">' +
@@ -862,11 +862,17 @@
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-            '<a href="' + waDirectUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--accent btn--sm">Send Plan on WhatsApp</a>' +
+            '<button type="button" class="btn btn--accent btn--sm" id="generateQuoteBtn">Generate WhatsApp Quotation</button>' +
             '<a href="configurator.html" class="btn btn--primary btn--sm">Edit Room Designs</a>' +
             '<button type="button" class="btn btn--outline btn--sm" id="logoutClientBtn">Sign Out</button>' +
           '</div><div id="portalQuoteStatus" role="status" class="form-feedback"></div>';
 
+        var generateBtn=document.getElementById('generateQuoteBtn');
+        if(generateBtn)generateBtn.addEventListener('click',function(){
+          if(!window.SpaceLadderLead)return;
+          var result=window.SpaceLadderLead.dispatch({name:user.name,phone:user.phone||user.contact,city:user.city||''});
+          window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),result);
+        });
         var logoutBtn = document.getElementById('logoutClientBtn');
         if (logoutBtn) {
           logoutBtn.addEventListener('click', function () {
@@ -888,7 +894,6 @@
             '<label for="login-identifier">Mobile Number or Email</label>' +
             '<input type="text" id="login-identifier" name="identifier" placeholder="Mobile number or email address" required>' +
           '</div>' +
-          '<div class="form-group"><label for="login-email">Email for your quotation (if using mobile number)</label><input type="email" id="login-email" placeholder="you@email.com"></div>' +
           '<div class="form-group"><label for="login-phone">Mobile number (if using email)</label><input type="tel" id="login-phone" placeholder="10-digit mobile number"></div>' +
           '<div class="form-group">' +
             '<label for="login-password">Password</label>' +
@@ -915,8 +920,8 @@
             '</div>' +
           '</div>' +
           '<div class="form-group">' +
-            '<label for="reg-email">Email Address</label>' +
-            '<input type="email" id="reg-email" name="email" placeholder="you@email.com" required>' +
+            '<label for="reg-email">Email Address (Optional)</label>' +
+            '<input type="email" id="reg-email" name="email" placeholder="you@email.com">' +
           '</div>' +
           '<div class="form-group">' +
             '<label for="reg-password">Create Password</label>' +
@@ -951,9 +956,9 @@
             return;
           }
 
-          var signEmail=idVal.indexOf('@')!==-1?idVal:document.getElementById('login-email').value.trim();
+          var signEmail=idVal.indexOf('@')!==-1?idVal:'';
           var signPhone=idVal.indexOf('@')===-1?idVal:document.getElementById('login-phone').value.trim();
-          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(signEmail)||signPhone.replace(/\D/g,'').length<10){fb.className='form-feedback is-error';fb.textContent='Enter a valid email and mobile number so we can send your quotation.';return;}
+          if(signPhone.replace(/\D/g,'').length<10){fb.className='form-feedback is-error';fb.textContent='Enter a valid mobile number for your WhatsApp quotation.';return;}
           var sessionUser = {
             name: idVal.indexOf('@') !== -1 ? idVal.split('@')[0] : 'Client',
             phone: signPhone,
@@ -972,7 +977,7 @@
             }, true);
           }
           renderAuthState();
-          if(delivery){var status=document.getElementById('portalQuoteStatus');if(status)status.textContent='Preparing your quotation PDF…';delivery.emailPromise.then(function(q){window.SpaceLadderLead.showQuoteResult(status,q||{});});}
+          if(delivery){window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),delivery);}
         });
       }
 
@@ -998,9 +1003,9 @@
             fb.textContent = 'Please enter a valid 10-digit mobile number.';
             return;
           }
-          if (emailVal.indexOf('@') === -1 || pwVal.length < 6) {
+          if ((emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) || pwVal.length < 6) {
             fb.className = 'form-feedback is-error';
-            fb.textContent = 'Please enter a valid email address and a password of at least 6 characters.';
+            fb.textContent = 'Enter a password of at least 6 characters and a valid email only if provided.';
             return;
           }
 
@@ -1009,7 +1014,7 @@
             phone: phoneRaw,
             email: emailVal,
             city: cityVal,
-            contact: phoneRaw + ' / ' + emailVal,
+            contact: phoneRaw + (emailVal ? ' / ' + emailVal : ''),
             refId: 'SL-' + String(Date.now()).slice(-6)
           };
           saveSession(newUser);
@@ -1024,7 +1029,7 @@
             }, true);
           }
           renderAuthState();
-          if(delivery){var status=document.getElementById('portalQuoteStatus');if(status)status.textContent='Preparing your quotation PDF…';delivery.emailPromise.then(function(q){window.SpaceLadderLead.showQuoteResult(status,q||{});});}
+          if(delivery){window.SpaceLadderLead.showQuoteResult(document.getElementById('portalQuoteStatus'),delivery);}
         });
       }
     }
