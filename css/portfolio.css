@@ -175,3 +175,33 @@
 #home .hero__glass-chip,#home .hero__glass-line,#home .hero__glass-description>span{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;padding-left:0;padding-right:0}
 #home .hero__glass{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #home .hero__overlay{background:linear-gradient(90deg,rgba(20,19,17,.38),rgba(20,19,17,.04) 78%)}
+
+/* Cinematic homepage closing section and editorial footer. */
+.closing-hero.cta-banner{position:relative;display:flex;align-items:center;text-align:left;overflow:hidden;min-height:clamp(480px,72vh,780px);padding:clamp(60px,8vw,112px) 0;background:#302b25}
+.closing-hero__poster,.closing-hero__video,.closing-hero__shade{position:absolute;inset:0;width:100%;height:100%}
+.closing-hero__poster{background:url('../images/hero-interior.jpg') center/cover no-repeat}
+.closing-hero__video{object-fit:cover;opacity:0;pointer-events:none}
+.closing-hero__video.is-playing{opacity:1}
+.closing-hero__shade{background:linear-gradient(90deg,rgba(21,19,16,.76) 0%,rgba(21,19,16,.45) 48%,rgba(21,19,16,.09) 100%);pointer-events:none}
+.closing-hero__inner{position:relative;z-index:2;width:100%;max-width:none;padding:0 clamp(24px,9.3vw,160px)}
+.closing-hero__eyebrow{display:inline-block;color:#f4e7d6;letter-spacing:.15em;font-size:.68rem;font-weight:600;margin-bottom:24px}
+.closing-hero.cta-banner h2{font-size:clamp(3.3rem,6.2vw,6.2rem);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:0 0 24px;color:#fff;max-width:780px;text-shadow:none}
+.closing-hero h2 em{color:#f1dfc9;font-style:normal;font-weight:500}
+.closing-hero.cta-banner p{max-width:480px;color:#fff;line-height:1.75;margin:0 0 30px;font-size:1rem}
+.closing-hero .cta-banner__actions{justify-content:flex-start;gap:12px}
+.closing-hero .btn{border:0;box-shadow:none;border-radius:3px;min-height:50px;font-size:.86rem}
+.closing-hero .btn--white{background:#f7f2e9;color:#27241f}
+.closing-hero .btn--outline-white{background:rgba(28,25,22,.48);color:#fff}
+.closing-hero .btn--outline-white:hover{background:rgba(28,25,22,.75)}
+.closing-hero .btn:focus-visible{outline:2px solid white;outline-offset:4px}
+.footer--editorial{background:#22201c;border-top:0;padding-top:clamp(48px,6vw,86px)}
+.footer--editorial>.container{max-width:1600px;padding-left:clamp(24px,6vw,100px);padding-right:clamp(24px,6vw,100px)}
+.footer--editorial .footer__grid{gap:clamp(24px,4vw,65px)}
+.footer--editorial .footer__logo-name{font-size:1.3rem;letter-spacing:-.04em}
+.footer--editorial .footer__logo-tag{color:#c4b9aa}
+.footer--editorial h4{color:#e6d7c5;font-weight:600;font-size:.72rem;letter-spacing:.12em}
+.footer--editorial .footer__brand p,.footer--editorial .footer__links a{color:#d3cdc5;line-height:1.7}
+.footer--editorial .footer__bottom{border-color:#ffffff20}
+.footer--editorial .footer__bottom p,.footer--editorial .footer__bottom-links a{color:#bdb5aa}
+@media(max-width:768px){.closing-hero.cta-banner{min-height:65vh;padding:64px 0}.closing-hero__inner{padding:0 24px}.closing-hero.cta-banner h2{font-size:clamp(2.9rem,10vw,4.4rem)}.closing-hero__shade{background:linear-gradient(90deg,rgba(21,19,16,.76),rgba(21,19,16,.28))}.closing-hero .cta-banner__actions{align-items:flex-start}.footer--editorial>.container{padding-left:24px;padding-right:24px}}
+@media(max-width:480px){.closing-hero .cta-banner__actions{align-items:stretch}}
