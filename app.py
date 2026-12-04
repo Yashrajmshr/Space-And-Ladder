@@ -10,14 +10,11 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
-import requests
 
 app = Flask(__name__, static_folder=None)
 app.config['MAX_CONTENT_LENGTH'] = 24 * 1024
 RATES = {'basic': (2000,2450), 'premium': (2350,2750), 'luxury': (2650,3050)}
 CATEGORIES = {'kitchen':'Modular Kitchen','wardrobe':'Wardrobe','tv-panel':'TV Unit','vanities':'Bathroom Cabinets'}
-OWNER = os.getenv('QUOTE_OWNER_EMAIL','Spaceandladder@gmail.com')
-EMAIL_RE = re.compile(r'^[^\s@<>]{1,64}@[^\s@<>]+\.[^\s@<>]+$')
 ORIGINS = set(x.strip().rstrip('/') for x in os.getenv('QUOTE_ALLOWED_ORIGINS','https://space-and-ladder.onrender.com,https://spaceandladder.com,https://www.spaceandladder.com').split(',') if x.strip())
 WINDOW = 3600
 events = defaultdict(deque)
@@ -25,9 +22,6 @@ lock = threading.Lock()
 
 def clean(value, limit=180):
     return ' '.join(str(value or '').split())[:limit]
-
-def valid_email(value):
-    return len(value)<=254 and bool(EMAIL_RE.fullmatch(value))
 
 def indian(n):
     s=str(int(n)); tail=s[-3:]; head=s[:-3]; groups=[]
@@ -39,8 +33,6 @@ def price_range(low, high):
 
 def normalize(data):
     if not isinstance(data,dict): raise ValueError('Invalid request.')
-    email=clean(data.get('email'),254)
-    if not valid_email(email): raise ValueError('Enter a valid customer email address.')
     name=clean(data.get('name'),100)
     phone=clean(data.get('phone'),35)
     if not name or len(re.sub(r'\D','',phone))<10: raise ValueError('Enter your name and mobile number.')
@@ -61,7 +53,7 @@ def normalize(data):
                 low,high=RATES[tier]
                 room['estimate']={'area':area,'rateLow':low,'rateHigh':high,'low':int(area*low+0.5),'high':int(area*high+0.5),'basis': 'Room area suggestion (confirm furniture area)' if raw.get('basis')=='room area suggestion' else 'Customer-entered furniture area'}
         rooms.append(room)
-    return {'email':email,'name':name,'phone':phone,'city':clean(data.get('city'),100),'category':clean(data.get('category'),100),'tier':clean(data.get('tier'),40),'rooms':rooms,'ref':'SL-'+uuid4().hex[:10].upper()}
+    return {'name':name,'phone':phone,'city':clean(data.get('city'),100),'category':clean(data.get('category'),100),'tier':clean(data.get('tier'),40),'rooms':rooms,'ref':'SL-'+uuid4().hex[:10].upper()}
 
 def make_pdf(q):
     output=io.BytesIO()
@@ -72,7 +64,7 @@ def make_pdf(q):
     styles.add(ParagraphStyle(name='SmallQuote',fontSize=9,leading=13,textColor=colors.HexColor('#574e44')))
     styles['BodyText'].fontSize=10; styles['BodyText'].leading=15
     def p(value,style='BodyText'): return Paragraph(escape(str(value)),styles[style])
-    story=[p('SPACE & LADDER','Brand'),p('Estimated quotation','QuoteTitle'),p(q['ref']+'  |  '+datetime.now(timezone.utc).strftime('%d %b %Y'),'SmallQuote'),Spacer(1,12),p('Prepared for: '+q['name']),p('Email: '+q['email']),p('Mobile: '+q['phone']),p('City: '+(q['city'] or 'Not specified')),Spacer(1,16)]
+    story=[p('SPACE & LADDER','Brand'),p('Estimated quotation','QuoteTitle'),p(q['ref']+'  |  '+datetime.now(timezone.utc).strftime('%d %b %Y'),'SmallQuote'),Spacer(1,12),p('Prepared for: '+q['name']),p('Mobile: '+q['phone']),p('City: '+(q['city'] or 'Not specified')),Spacer(1,16)]
     rows=[[p('Room / selection'),p('Area & package'),p('Estimated range')]]
     for room in q['rooms']:
         e=room['estimate']
@@ -89,14 +81,14 @@ def make_pdf(q):
     if estimates:
         label='Total estimated range' if len(estimates)==len(q['rooms']) else 'Subtotal for measured selections only'
         story.append(p(label+': '+price_range(sum(e['low'] for e in estimates),sum(e['high'] for e in estimates)),'QuoteTitle'))
-    story.extend([p('This is a preliminary planning estimate, not a binding quotation. Final furniture measurements, materials, fittings, installation charges and applicable taxes will be confirmed by our team.','SmallQuote'),Spacer(1,16),p('Contact: +91 95993 44577 | Spaceandladder@gmail.com','SmallQuote')])
+    story.extend([p('This is a preliminary planning estimate, not a binding quotation. Final furniture measurements, materials, fittings, installation charges and applicable taxes will be confirmed by our team.','SmallQuote'),Spacer(1,16),p('Contact: +91 95993 44577','SmallQuote')])
     doc.build(story)
     return output.getvalue()
 
-def rate_ok(email):
+def rate_ok(phone):
     now=time.monotonic()
     # Single-process guard; use a shared store / CAPTCHA before scaling publicly.
-    keys=['ip:'+request.remote_addr,'email:'+email.lower(),'global']
+    keys=['ip:'+request.remote_addr,'phone:'+phone,'global']
     with lock:
         for k in list(events):
             while events[k] and now-events[k][0]>WINDOW: events[k].popleft()
@@ -104,16 +96,6 @@ def rate_ok(email):
         if any(len(events[k])>=limit for k,limit in zip(keys,(8,3,80))): return False
         for k in keys: events[k].append(now)
         return True
-
-def send_pdf(q, pdf):
-    key=os.getenv('BREVO_API_KEY'); sender=os.getenv('QUOTE_SENDER_EMAIL')
-    if not key or not sender: return False
-    body={'sender':{'name':'Space & Ladder','email':sender},'to':[{'email':q['email']}],'subject':'Your Space & Ladder estimated quotation | '+q['ref'],'textContent':'Thank you for your interest in Space & Ladder. Your estimated quotation is attached. This is a planning estimate; final pricing will be confirmed after measurement. Contact us at +91 95993 44577.','attachment':[{'name':q['ref']+'.pdf','content':base64.b64encode(pdf).decode('ascii')}]}
-    if valid_email(OWNER) and OWNER.lower()!=q['email'].lower(): body['bcc']=[{'email':OWNER}]
-    try:
-        response=requests.post('https://api.brevo.com/v3/smtp/email',headers={'api-key':key,'accept':'application/json','content-type':'application/json'},json=body,timeout=15)
-        return 200<=response.status_code<300
-    except requests.RequestException: return False
 
 @app.after_request
 def headers(response):
@@ -136,10 +118,9 @@ def quotation():
     if request.method=='OPTIONS': return '',204
     try: q=normalize(request.get_json(silent=True))
     except (ValueError,TypeError): return jsonify(error='Check your contact details and room selections.'),400
-    if not rate_ok(q['email']): return jsonify(error='Too many requests. Please try again later.'),429
+    if not rate_ok(q['phone']): return jsonify(error='Too many requests. Please try again later.'),429
     pdf=make_pdf(q)
-    sent=send_pdf(q,pdf)
-    return jsonify(emailAccepted=sent,reference=q['ref'],pdf=base64.b64encode(pdf).decode('ascii'))
+    return jsonify(reference=q['ref'],pdf=base64.b64encode(pdf).decode('ascii'))
 
 @app.get('/')
 def home(): return send_from_directory('.', 'index.html')
